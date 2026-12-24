@@ -48,7 +48,7 @@ const videos: TVideo[] = [
     {
         id: 'product-tour',
         title: 'Quick Office product tour',
-        description: 'From daily work to vouchers, and from vouchers to your reports.',
+        description: 'A walk through accounts, sales, stock, assets and reports.',
         category: 'Getting started',
         cover: overviewImage,
         source: null,
@@ -89,7 +89,7 @@ const videos: TVideo[] = [
     {
         id: 'create-invoice',
         title: 'Create an invoice',
-        description: 'Bill a customer with VAT and post its voucher.',
+        description: 'Bill a customer with VAT and export the PDF.',
         category: 'Sales',
         cover: invoiceImage,
         source: null,
@@ -97,7 +97,7 @@ const videos: TVideo[] = [
     {
         id: 'receive-payment',
         title: 'Receive a payment',
-        description: 'Record a payment, approve it and get its receipt voucher.',
+        description: 'Record a payment and approve it.',
         category: 'Sales',
         cover: invoicesImage,
         source: null,
@@ -105,7 +105,7 @@ const videos: TVideo[] = [
     {
         id: 'pay-supplier',
         title: 'Pay a supplier',
-        description: 'Settle supplier bills and get the payment voucher.',
+        description: 'Settle supplier bills and keep the payment history.',
         category: 'Purchasing',
         cover: supplierPaymentsImage,
         source: null,
@@ -121,7 +121,7 @@ const videos: TVideo[] = [
     {
         id: 'read-reports',
         title: 'Read your reports',
-        description: 'See profit and loss and the trial balance your vouchers build.',
+        description: 'Profit and loss, trial balance and customer dues.',
         category: 'Reports',
         cover: profitLossImage,
         source: null,

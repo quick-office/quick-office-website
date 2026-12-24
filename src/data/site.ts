@@ -4,7 +4,7 @@ export const site = {
     name: 'Quick Office',
     title: 'Quick Office | Accounts, stock and sales in one place',
     description:
-        'Voucher-based accounting with invoicing, purchasing, inventory and assets built in. Daily work creates the vouchers. Try every feature free for 30 days.',
+        'Financial management software for growing businesses, with accounting, invoicing, purchasing, inventory and assets in one place. Try every feature free for 30 days.',
     registerUrl: `${APP_URL}/register`,
     loginUrl: `${APP_URL}/login`,
 

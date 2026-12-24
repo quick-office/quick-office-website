@@ -12,8 +12,6 @@ export type TModule = {
     tile: string;
     summary: string;
     features: string[];
-    /** How this part of the application connects to vouchers. */
-    voucher: string;
 };
 
 export const modules: TModule[] = [
@@ -24,7 +22,6 @@ export const modules: TModule[] = [
         tile: 'bg-green-100 text-green-700',
         summary: 'Proper double-entry books, from the first voucher to the trial balance.',
         features: ['Cash, bank and journal vouchers', 'Journal and account books', 'Cost centers and cost analysis'],
-        voucher: 'Every voucher lands here, written by hand or created for you.',
     },
     {
         id: 'sales',
@@ -33,7 +30,6 @@ export const modules: TModule[] = [
         tile: 'bg-cyan-100 text-cyan-700',
         summary: 'Bill customers and see what has been paid.',
         features: ['Invoices with VAT', 'Payments against invoices', 'Full payment history'],
-        voucher: 'Saved invoices and approved payments create vouchers.',
     },
     {
         id: 'procurement',
@@ -42,7 +38,6 @@ export const modules: TModule[] = [
         tile: 'bg-red-100 text-red-700',
         summary: 'Know what you owe and to whom.',
         features: ['Supplier invoices', 'Supplier payments', 'Payment history by invoice'],
-        voucher: 'Supplier bills and payments create vouchers.',
     },
     {
         id: 'inventory',
@@ -51,7 +46,6 @@ export const modules: TModule[] = [
         tile: 'bg-yellow-100 text-yellow-700',
         summary: 'Every product, in every store, with a record of each movement.',
         features: ['Multiple stores and transfers', 'Product issues and challans', 'Stock ledger'],
-        voucher: 'Each stock issue creates a voucher for its cost.',
     },
     {
         id: 'assets',
@@ -60,7 +54,6 @@ export const modules: TModule[] = [
         tile: 'bg-purple-100 text-purple-700',
         summary: 'Track laptops, vehicles and furniture from purchase to sale.',
         features: ['Asset register with book value', 'Allocation to employees', 'Disposals and sales'],
-        voucher: 'Asset sales and disposals create vouchers.',
     },
     {
         id: 'reports',
@@ -69,6 +62,5 @@ export const modules: TModule[] = [
         tile: 'bg-pink-100 text-pink-700',
         summary: 'Answers for owners, accountants and managers.',
         features: ['Customer dues by days overdue', 'Sales summary and expense detail', 'Bank and cash summary'],
-        voucher: 'Profit and loss and trial balance read from vouchers.',
     },
 ];
