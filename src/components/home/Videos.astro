@@ -3,12 +3,12 @@ import type { TGalleryVideo } from './VideoGallery';
 
 import { getImage } from 'astro:assets';
 
-import { visibleVideos } from '@/data/videos';
+import { videos } from '@/data/videos';
 
 import { VideoGallery } from './VideoGallery';
 
 const galleryVideos: TGalleryVideo[] = await Promise.all(
-    visibleVideos.map(async ({ cover, ...video }) => ({
+    videos.map(async ({ cover, ...video }) => ({
         ...video,
         coverUrl:
             cover &&

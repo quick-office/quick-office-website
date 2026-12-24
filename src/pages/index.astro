@@ -13,9 +13,6 @@ import Videos from '@/components/home/Videos.astro';
 import Vouchers from '@/components/home/Vouchers.astro';
 import Layout from '@/components/layouts/Layout.astro';
 import { faqs } from '@/data/faq';
-import { visibleVideos } from '@/data/videos';
-
-const hasVideos = visibleVideos.length > 0;
 
 const faqSchema = {
     '@context': 'https://schema.org',
@@ -37,7 +34,7 @@ const faqSchema = {
         <Vouchers />
         <Modules />
         <CloserLook />
-        {hasVideos && <Videos />}
+        <Videos />
         <Audiences />
         <Control />
         <Faq />

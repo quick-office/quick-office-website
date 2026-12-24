@@ -1,5 +1,4 @@
 import type { TNavLink } from './site';
-import { visibleVideos } from './videos';
 
 type TNavItem = TNavLink & { inHeader?: boolean };
 
@@ -8,7 +7,7 @@ const sections: TNavItem[] = [
     { label: 'Vouchers', href: '/#vouchers' },
     { label: 'Features', href: '/#features', inHeader: true },
     { label: 'How it works', href: '/#how-it-works' },
-    ...(visibleVideos.length > 0 ? [{ label: 'Videos', href: '/#videos', inHeader: true }] : []),
+    { label: 'Videos', href: '/#videos', inHeader: true },
     { label: 'Who it is for', href: '/#who-it-is-for' },
     { label: 'Access control', href: '/#access-control' },
     { label: 'FAQ', href: '/#faq', inHeader: true },
