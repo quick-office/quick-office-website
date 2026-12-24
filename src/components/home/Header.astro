@@ -1,7 +1,7 @@
 ---
 import logo from '@/assets/vectors/logo.svg?url';
 import { buttonLink } from '@/lib/button-link';
-import { navigation } from '@/data/navigation';
+import { headerLinks } from '@/data/navigation';
 import { site } from '@/data/site';
 
 import { MobileMenu } from './MobileMenu';
@@ -14,7 +14,7 @@ import { MobileMenu } from './MobileMenu';
         </a>
         <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
             {
-                navigation.map((link) => (
+                headerLinks.map((link) => (
                     <a
                         href={link.href}
                         class="rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
@@ -37,7 +37,7 @@ import { MobileMenu } from './MobileMenu';
             <div class="lg:hidden">
                 <MobileMenu
                     client:media="(max-width: 1023px)"
-                    links={navigation}
+                    links={headerLinks}
                     loginUrl={site.loginUrl}
                     registerUrl={site.registerUrl}
                 />
