@@ -1,0 +1,10 @@
+.astro/*
+.claude/*
+.git/*
+.github/*
+dist/*
+node_modules/*
+.mcp.json
+AGENTS.md
+CLAUDE.md
+bun.lock
