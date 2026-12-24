@@ -80,24 +80,23 @@ App changes are a separate job. The first one should be small: point the two emp
 ### Phase 1: Decisions and facts
 - [ ] Business details and the answers to section 8
 - [ ] Hosting country, email service and other services that receive data
-- **Done when:** no policy needs a guess.
+- [ ] No policy needs a guess.
 
 ### Phase 2: Pages
 - [x] Legal layout, Markdown files and contact page
 - [x] Footer and pricing links
 - [x] Changelog page
-- **Done when:** all four pages work from 360px to 1440px, by keyboard, and in print.
+- [ ] All four pages work from 360px to 1440px, by keyboard, and in print.
 
 ### Phase 3: Text
 - [x] First drafts, with every missing fact clearly marked
 - [ ] Your review, then the lawyer's review
-- [ ] Bangla versions, if chosen
-- **Done when:** the lawyer approves and no marker is left.
+- [ ] The lawyer approves and no marker is left.
 
 ### Phase 4: Launch
 - [ ] App sign-up links point to the live pages
 - [ ] Lint, build, link check, Lighthouse, sitemap
-- **Done when:** a new customer can read every policy before signing up.
+- [ ] A new customer can read every policy before signing up.
 
 The pages and their footer links are always part of the site. Until `policiesApproved` in `src/data/site.ts` is `true`, each policy shows a draft notice, so finish Phase 3 before publishing the site.
 
@@ -105,14 +104,13 @@ The pages and their footer links are always part of the site. Until `policiesApp
 
 - **Copied policies:** text from another company would describe the wrong service. These are written from this app.
 - **Policies going out of date:** adding analytics, a new email service or auto-renewal means updating the pages and their date.
-- **Two languages:** if Bangla and English differ, the terms must say which one counts.
 
 ## 8. Decisions for you
 
 1. **Refunds:** my suggestion is a full refund within 7 days of a first payment, no refund for part-used periods after that, and always a refund for duplicate payments. Is that right for you?
 2. **Data after expiry:** I suggest keeping it for 12 months so customers can return, then deleting it after an email warning. Ask the lawyer whether accounting records must be kept longer.
 3. **Activity logs:** I suggest keeping them for 2 years.
-4. **Language:** English first with Bangla before launch (my suggestion), or English only if the lawyer agrees?
+4. **Language:** decided, English only. The lawyer should confirm this is enough under the guidelines in section 1.
 5. **Business details:** what are the legal name, address, phone, email, trade licence, BIN and DBID?
 
 ## Not in this plan
