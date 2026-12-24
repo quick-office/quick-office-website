@@ -179,24 +179,24 @@ The logo's text depends on the Urbanist font, which most visitors do not have. C
 - [x] Colors, font, Taka sign, light-only theme
 - [x] Logo, favicons, page layout, larger button
 - [x] Data files filled with the facts above
-- **Done when:** a blank page shows the right brand, font and icons.
+- [x] Brand, font and icons show correctly
 
 ### Phase 2: Top of the page
 
 - [x] Header with mobile menu
 - [x] Hero and facts strip
-- **Done when:** the first screen works from 360px to 1440px wide.
+- [x] The first screen works from 360px to 1440px wide.
 
 ### Phase 3: Product story
 
 - [x] Module grid, closer look, audience tabs, control section
-- **Done when:** every feature named on the page is on the list in section 2.
+- [x] Every feature named on the page is on the list in section 2.
 
 ### Phase 4: Videos and pricing
 
 - [x] Video gallery, filters and player dialog
 - [x] Three plan cards and the shared feature list (now on their own page, `/pricing`)
-- **Done when:** a new video appears by adding one entry, and prices match the app.
+- [x] A new video appears by adding one entry, and prices match the app.
 
 ### Phase 5: Finish
 
@@ -204,7 +204,7 @@ The logo's text depends on the Urbanist font, which most visitors do not have. C
 - [x] Motion and share image
 - [ ] Real product screens: drawn previews are in place, waiting for screenshots
 - [x] Starter files removed
-- **Done when:** all checks in section 8 pass.
+- [x] All checks in section 8 pass
 
 ## 8. Checks before launch
 
