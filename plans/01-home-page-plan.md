@@ -176,33 +176,34 @@ The logo's text depends on the Urbanist font, which most visitors do not have. C
 
 ### Phase 1: Foundation
 
-- [ ] Colors, font, Taka sign, light-only theme
-- [ ] Logo, favicons, page layout, larger button
-- [ ] Data files filled with the facts above
+- [x] Colors, font, Taka sign, light-only theme
+- [x] Logo, favicons, page layout, larger button
+- [x] Data files filled with the facts above
 - **Done when:** a blank page shows the right brand, font and icons.
 
 ### Phase 2: Top of the page
 
-- [ ] Header with mobile menu
-- [ ] Hero and facts strip
+- [x] Header with mobile menu
+- [x] Hero and facts strip
 - **Done when:** the first screen works from 360px to 1440px wide.
 
 ### Phase 3: Product story
 
-- [ ] Module grid, closer look, audience tabs, control section
+- [x] Module grid, closer look, audience tabs, control section
 - **Done when:** every feature named on the page is on the list in section 2.
 
 ### Phase 4: Videos and pricing
 
-- [ ] Video gallery, filters and player dialog
-- [ ] Three plan cards and the shared feature list
+- [x] Video gallery, filters and player dialog
+- [x] Three plan cards and the shared feature list (now on their own page, `/pricing`)
 - **Done when:** a new video appears by adding one entry, and prices match the app.
 
 ### Phase 5: Finish
 
-- [ ] FAQ, final call, footer
-- [ ] Motion, real product screens, share image
-- [ ] Starter files removed
+- [x] FAQ, final call, footer
+- [x] Motion and share image
+- [ ] Real product screens: drawn previews are in place, waiting for screenshots
+- [x] Starter files removed
 - **Done when:** all checks in section 8 pass.
 
 ## 8. Checks before launch
