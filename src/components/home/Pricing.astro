@@ -6,12 +6,22 @@ import { includedInEveryPlan, plans } from '@/data/plans';
 import { site } from '@/data/site';
 ---
 
-<section id="pricing" class="section">
+<section class="section">
     <div class="shell">
-        <h2 class="section-title">Simple plans that grow with your team.</h2>
+        <h1 class="section-title">Simple plans that grow with your team.</h1>
         <p class="section-lead">Every plan has every feature. Pick the one that fits the number of people you have.</p>
 
-        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+        <div class="mt-8 flex flex-col gap-5 rounded-2xl bg-accent p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div>
+                <h2 class="text-xl font-semibold md:text-2xl">Try it free for 30 days</h2>
+                <p class="mt-1.5 text-foreground/75">
+                    The trial has every feature and includes 1 user. You pay nothing until you choose a plan.
+                </p>
+            </div>
+            <a href={site.registerUrl} class={buttonLink({ size: 'xl' })}>Start free trial</a>
+        </div>
+
+        <div class="mt-8 grid gap-5 lg:grid-cols-3">
             {
                 plans.map((plan) => (
                     <article
@@ -22,7 +32,7 @@ import { site } from '@/data/site';
                         ]}
                     >
                         <div class="flex items-center justify-between gap-3">
-                            <h3 class="text-xl font-semibold">{plan.name}</h3>
+                            <h2 class="text-xl font-semibold">{plan.name}</h2>
                             {plan.recommended && (
                                 <span class="rounded-lg bg-primary px-2.5 py-1 text-sm font-medium text-white">
                                     Recommended
@@ -45,7 +55,7 @@ import { site } from '@/data/site';
                             All features
                         </p>
                         <a
-                            href={site.registerUrl}
+                            href={`${site.registerUrl}?plan=${plan.id}`}
                             aria-label={`Start free trial, ${plan.name} plan`}
                             class={buttonLink({
                                 variant: plan.recommended ? 'default' : 'outline',
@@ -61,7 +71,7 @@ import { site } from '@/data/site';
         </div>
 
         <div class="mt-5 rounded-2xl border p-7 md:p-8">
-            <h3 class="text-lg font-semibold">Every plan includes</h3>
+            <h2 class="text-lg font-semibold">Every plan includes</h2>
             <ul class="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
                 {
                     includedInEveryPlan.map((feature) => (
@@ -74,7 +84,7 @@ import { site } from '@/data/site';
             </ul>
         </div>
         <p class="mt-6 text-foreground/75">
-            Your account starts with the 30-day trial for 1 user. After that, each payment covers 30 days. Renew when you are
+            After the trial, each payment covers 30 days. Renew when you are
             ready; we never charge you automatically.
         </p>
     </div>

@@ -1,15 +1,10 @@
 ---
-import type { TNavLink } from '@/data/site';
-
 import logo from '@/assets/vectors/logo.svg?url';
 import { buttonLink } from '@/lib/button-link';
+import { navigation } from '@/data/navigation';
 import { site } from '@/data/site';
 
 import { MobileMenu } from './MobileMenu';
-
-type Props = { links: TNavLink[] };
-
-const { links } = Astro.props;
 ---
 
 <header class="header-line sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
@@ -19,7 +14,7 @@ const { links } = Astro.props;
         </a>
         <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
             {
-                links.map((link) => (
+                navigation.map((link) => (
                     <a
                         href={link.href}
                         class="rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
@@ -42,7 +37,7 @@ const { links } = Astro.props;
             <div class="lg:hidden">
                 <MobileMenu
                     client:media="(max-width: 1023px)"
-                    links={links}
+                    links={navigation}
                     loginUrl={site.loginUrl}
                     registerUrl={site.registerUrl}
                 />

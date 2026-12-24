@@ -2,7 +2,7 @@
 const facts = [
     { title: '30-day free trial', text: 'Every feature, from day one' },
     { title: 'All features in every plan', text: 'Choose by team size only' },
-    { title: 'Priced in Taka', text: 'From ৳1,999 a month' },
+    { title: 'Priced in Taka', text: 'From ৳1,999 a month', href: '/pricing' },
     { title: 'Pay with SSLCommerz', text: 'Never charged automatically' },
 ];
 ---
@@ -13,7 +13,15 @@ const facts = [
             facts.map((fact) => (
                 <div>
                     <dt class="font-semibold md:text-lg">{fact.title}</dt>
-                    <dd class="mt-1 text-sm text-foreground/75 md:text-base">{fact.text}</dd>
+                    <dd class="mt-1 text-sm text-foreground/75 md:text-base">
+                        {fact.href ? (
+                            <a href={fact.href} class="text-accent-foreground underline underline-offset-4">
+                                {fact.text}
+                            </a>
+                        ) : (
+                            fact.text
+                        )}
+                    </dd>
                 </div>
             ))
         }

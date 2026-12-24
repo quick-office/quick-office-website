@@ -1,16 +1,12 @@
 ---
-import type { TNavLink } from '@/data/site';
-
 import logo from '@/assets/vectors/logo.svg?url';
+import { navigation } from '@/data/navigation';
 import { site } from '@/data/site';
 
-type Props = { links: TNavLink[] };
-
-const { links } = Astro.props;
 const { contact, legal } = site;
 
 const groups = [
-    { title: 'Product', links },
+    { title: 'Product', links: navigation },
     {
         title: 'Account',
         links: [

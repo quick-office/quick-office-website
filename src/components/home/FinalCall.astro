@@ -2,6 +2,13 @@
 import { buttonLink } from '@/lib/button-link';
 import { site } from '@/data/site';
 import { featuredVideo } from '@/data/videos';
+
+const onPricing = Astro.url.pathname.startsWith('/pricing');
+const secondary = featuredVideo
+    ? { label: 'Watch demo', href: '/#watch-demo' }
+    : onPricing
+      ? { label: 'See the features', href: '/#features' }
+      : { label: 'Compare plans', href: '/pricing' };
 ---
 
 <section class="shell pb-16 md:pb-24">
@@ -16,10 +23,10 @@ import { featuredVideo } from '@/data/videos';
                 Start free trial
             </a>
             <a
-                href={featuredVideo ? '#watch-demo' : '#pricing'}
+                href={secondary.href}
                 class={buttonLink({ size: 'xl', className: 'border-white/60 hover:bg-primary-hover' })}
             >
-                {featuredVideo ? 'Watch demo' : 'Compare plans'}
+                {secondary.label}
             </a>
         </div>
     </div>

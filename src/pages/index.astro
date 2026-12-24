@@ -1,6 +1,4 @@
 ---
-import type { TNavLink } from '@/data/site';
-
 import Audiences from '@/components/home/Audiences.astro';
 import CloserLook from '@/components/home/CloserLook.astro';
 import Control from '@/components/home/Control.astro';
@@ -11,20 +9,12 @@ import Footer from '@/components/home/Footer.astro';
 import Header from '@/components/home/Header.astro';
 import Hero from '@/components/home/Hero.astro';
 import Modules from '@/components/home/Modules.astro';
-import Pricing from '@/components/home/Pricing.astro';
 import Videos from '@/components/home/Videos.astro';
 import Layout from '@/components/layouts/Layout.astro';
 import { faqs } from '@/data/faq';
 import { visibleVideos } from '@/data/videos';
 
 const hasVideos = visibleVideos.length > 0;
-
-const links: TNavLink[] = [
-    { label: 'Features', href: '#features' },
-    ...(hasVideos ? [{ label: 'Videos', href: '#videos' }] : []),
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'FAQ', href: '#faq' },
-];
 
 const faqSchema = {
     '@context': 'https://schema.org',
@@ -39,7 +29,7 @@ const faqSchema = {
 
 <Layout>
     <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
-    <Header links={links} />
+    <Header />
     <main id="main">
         <Hero />
         <Facts />
@@ -48,9 +38,8 @@ const faqSchema = {
         {hasVideos && <Videos />}
         <Audiences />
         <Control />
-        <Pricing />
         <Faq />
         <FinalCall />
     </main>
-    <Footer links={links} />
+    <Footer />
 </Layout>
