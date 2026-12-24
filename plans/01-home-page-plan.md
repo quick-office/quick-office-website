@@ -101,9 +101,9 @@ Three alternating rows, each with a product screen, a short heading and three po
 
 - Heading: "See Quick Office in action."
 - One large main demo, then a grid of short guides: three across on desktop, two on tablets, one on phones.
-- Filters by module, vouchers first: All, Vouchers, Getting started, Sales, Purchasing, Inventory, Reports.
+- Filters by module: All, Getting started, Vouchers, Sales, Purchasing, Inventory, Reports.
 - Each card shows a cover image, play button, title and length. Clicking opens the player in a dialog.
-- First videos: product tour, how vouchers work, write a voucher, vouchers created for you, set up your company, create an invoice, receive a payment, pay a supplier, manage stock, read your reports.
+- First videos: product tour, set up your company, how vouchers work, write a voucher, vouchers created for you, create an invoice, receive a payment, pay a supplier, manage stock, read your reports.
 
 ### 4.8 Who it is for
 

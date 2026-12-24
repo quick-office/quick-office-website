@@ -43,7 +43,7 @@ export type TVideo = {
     featured?: boolean;
 };
 
-/** Vouchers come first because the other jobs lead to them. The filters follow this order too. */
+/** The cards and the filters on the page follow this order. */
 const videos: TVideo[] = [
     {
         id: 'product-tour',
@@ -53,6 +53,14 @@ const videos: TVideo[] = [
         cover: overviewImage,
         source: null,
         featured: true,
+    },
+    {
+        id: 'set-up-company',
+        title: 'Set up your company',
+        description: 'Add your details, letterhead, team and permissions.',
+        category: 'Getting started',
+        cover: permissionsImage,
+        source: null,
     },
     {
         id: 'how-vouchers-work',
@@ -76,14 +84,6 @@ const videos: TVideo[] = [
         description: 'Follow a sales invoice into the journal and trial balance.',
         category: 'Vouchers',
         cover: journalVoucherImage,
-        source: null,
-    },
-    {
-        id: 'set-up-company',
-        title: 'Set up your company',
-        description: 'Add your details, letterhead, team and permissions.',
-        category: 'Getting started',
-        cover: permissionsImage,
         source: null,
     },
     {
