@@ -1,0 +1,26 @@
+---
+import { getEntry } from 'astro:content';
+
+import Footer from '@/components/home/Footer.astro';
+import Header from '@/components/home/Header.astro';
+import PolicyArticle from '@/components/legal/PolicyArticle.astro';
+import PolicyTabs from '@/components/legal/PolicyTabs.astro';
+
+import Layout from './Layout.astro';
+
+/** The file name in src/content/legal, without `.md`. */
+type Props = { id: string };
+
+const { id } = Astro.props;
+const policy = await getEntry('legal', id);
+if (!policy) throw new Error(`There is no policy at src/content/legal/${id}.md`);
+---
+
+<Layout title={`${policy.data.title} | Quick Office`} description={policy.data.description}>
+    <div class="contents print:hidden"><Header /></div>
+    <main id="main">
+        <PolicyTabs />
+        <PolicyArticle policy={policy} />
+    </main>
+    <div class="contents print:hidden"><Footer /></div>
+</Layout>

@@ -41,6 +41,10 @@ Add the legal and business pages Quick Office needs before it takes customers an
 - Separate contacts for support, billing and privacy requests, if you want them.
 - No contact form in this plan; email, phone and WhatsApp links are enough to start.
 
+### Changelog: `/changelog`
+- New features, improvements and fixes by date. Each date is the day the work was merged into the application's main branch.
+- Public now, because it needs no legal approval. Entries are in `src/data/changelog.ts`.
+
 ## 3. Design
 
 - Same header, footer, Figtree font and violet links as the rest of the site, light only.
@@ -53,8 +57,9 @@ Add the legal and business pages Quick Office needs before it takes customers an
 
 - `src/content/legal/`: one Markdown file per policy, so you or a lawyer can edit the text without touching code.
 - `src/content.config.ts`: title, description, last updated date and summary for each file.
-- `src/components/layouts/LegalLayout.astro`: the shared reading layout.
-- `src/pages/[legal].astro`: builds the three policy pages. `src/pages/contact.astro`: the contact page.
+- `src/components/legal/`: `PolicyArticle.astro` (the shared reading layout) and `ContactDetails.astro`.
+- `src/pages/`: one file per page: `terms.astro`, `privacy.astro`, `refund-policy.astro`, `contact.astro` and `changelog.astro`.
+- `src/components/layouts/PolicyLayout.astro`: the page around each policy.
 - `src/data/site.ts`: business details in one place, used by the footer, contact page and policies.
 - `src/components/home/Footer.astro`: Legal and Contact links on every page.
 - `src/pages/pricing.astro`: a small link to the refund policy near the prices.
@@ -79,12 +84,13 @@ App changes are a separate job. The first one should be small: point the two emp
 - **Done when:** no policy needs a guess.
 
 ### Phase 2: Pages
-- [ ] Legal layout, Markdown files and contact page
-- [ ] Footer and pricing links
+- [x] Legal layout, Markdown files and contact page
+- [x] Footer and pricing links
+- [x] Changelog page
 - **Done when:** all four pages work from 360px to 1440px, by keyboard, and in print.
 
 ### Phase 3: Text
-- [ ] First drafts, with every missing fact clearly marked
+- [x] First drafts, with every missing fact clearly marked
 - [ ] Your review, then the lawyer's review
 - [ ] Bangla versions, if chosen
 - **Done when:** the lawyer approves and no marker is left.
@@ -94,7 +100,7 @@ App changes are a separate job. The first one should be small: point the two emp
 - [ ] Lint, build, link check, Lighthouse, sitemap
 - **Done when:** a new customer can read every policy before signing up.
 
-Until Phase 3 is finished, the pages stay out of the live build, the footer and the sitemap, so no unapproved policy is ever public.
+The pages and their footer links are always part of the site. Until `policiesApproved` in `src/data/site.ts` is `true`, each policy shows a draft notice, so finish Phase 3 before publishing the site.
 
 ## 7. Risks
 

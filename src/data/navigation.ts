@@ -14,8 +14,18 @@ const links: TNavItem[] = [
     { label: 'Access control', href: '/#access-control' },
     { label: 'Pricing', href: '/pricing', inHeader: true },
     { label: 'FAQ', href: '/#faq', inHeader: true },
+    { label: 'Changelog', href: '/changelog' },
 ];
 
 /** The header stays short; the footer lists everything. */
-export const headerLinks: TNavLink[] = links.filter((link) => link.inHeader).map(({ label, href }) => ({ label, href }));
+export const headerLinks: TNavLink[] = [
+    ...links.filter((link) => link.inHeader).map(({ label, href }) => ({ label, href })),
+    { label: 'Contact', href: '/contact' },
+];
+/** `tab` is the short name in the tabs on the legal pages. */
+export const legalLinks: (TNavLink & { tab: string })[] = [
+    { label: 'Terms of Service', href: '/terms', tab: 'Terms' },
+    { label: 'Privacy Policy', href: '/privacy', tab: 'Privacy' },
+    { label: 'Refund and Cancellation Policy', href: '/refund-policy', tab: 'Refunds' },
+];
 export const footerLinks: TNavLink[] = links.map(({ label, href }) => ({ label, href }));

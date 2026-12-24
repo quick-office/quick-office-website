@@ -1,0 +1,77 @@
+---
+import { site } from '@/data/site';
+
+const { contact, business } = site;
+
+const ways = [
+    { label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
+    { label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, '')}` },
+    { label: 'WhatsApp', value: contact.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}` },
+];
+const details = [
+    { label: 'Business name', value: business.legalName },
+    { label: 'Address', value: contact.address },
+    { label: 'Support hours', value: contact.hours },
+    { label: 'Trade licence', value: business.tradeLicence },
+    { label: 'BIN', value: business.bin },
+    { label: 'DBID', value: business.dbid },
+];
+
+/** The dev server shows empty values as "To add"; the live site leaves them out. */
+const isShown = ({ value }: { value: string }) => import.meta.env.DEV || !!value;
+const shownWays = ways.filter(isShown);
+const shownDetails = details.filter(isShown);
+---
+
+<div class="shell py-12 md:py-20">
+    <h1 class="section-title">Contact us</h1>
+    <p class="section-lead">Ask about your account, a payment, your data or anything else about Quick Office.</p>
+
+    <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+            shownWays.map((way) => (
+                <li class="rounded-2xl border p-6">
+                    <h2 class="font-semibold">{way.label}</h2>
+                    {way.value ? (
+                        <a href={way.href} class="mt-2 inline-block text-lg break-all text-primary underline-offset-4 hover:underline">
+                            {way.value}
+                        </a>
+                    ) : (
+                        <p class="mt-2">
+                            <mark class="rounded bg-amber-200 px-1">To add</mark>
+                        </p>
+                    )}
+                </li>
+            ))
+        }
+    </ul>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-2">
+        <section>
+            <h2 class="text-2xl font-semibold tracking-tight">Help us answer faster</h2>
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-foreground/80 marker:text-primary">
+                <li>Tell us your company name in Quick Office.</li>
+                <li>For a payment, add the date, the amount and the transaction number.</li>
+                <li>For a problem, tell us which page you were on and what you expected to happen.</li>
+                <li>Never send us your password or card number.</li>
+            </ul>
+        </section>
+        {
+            shownDetails.length > 0 && (
+                <section>
+                    <h2 class="text-2xl font-semibold tracking-tight">Business details</h2>
+                    <dl class="mt-4 divide-y border-y">
+                        {shownDetails.map((detail) => (
+                            <div class="flex justify-between gap-6 py-3">
+                                <dt class="text-foreground/75">{detail.label}</dt>
+                                <dd class="text-right font-medium">
+                                    {detail.value || <mark class="rounded bg-amber-200 px-1">To add</mark>}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                </section>
+            )
+        }
+    </div>
+</div>

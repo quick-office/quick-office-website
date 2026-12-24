@@ -1,0 +1,23 @@
+---
+import { legalLinks } from '@/data/navigation';
+
+const current = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<nav aria-label="Legal pages" class="shell pt-8 md:pt-12 print:hidden">
+    <ul class="flex w-full gap-1 rounded-xl border bg-muted p-1 sm:w-fit">
+        {
+            legalLinks.map((link) => (
+                <li class="flex-1 sm:flex-none">
+                    <a
+                        href={link.href}
+                        aria-current={link.href === current ? 'page' : undefined}
+                        class="block rounded-lg px-3 py-2 text-center font-medium whitespace-nowrap text-foreground/75 transition-colors hover:text-primary aria-[current=page]:bg-background aria-[current=page]:text-primary aria-[current=page]:shadow-sm sm:px-5"
+                    >
+                        {link.tab}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</nav>

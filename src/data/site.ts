@@ -8,17 +8,23 @@ export const site = {
     registerUrl: `${APP_URL}/register`,
     loginUrl: `${APP_URL}/login`,
 
-    /** Leave a value empty and the footer hides it. */
+    /** Leave a value empty and the live site hides it. */
     contact: {
         email: '',
         phone: '',
         whatsapp: '',
         address: '',
+        hours: '',
     },
-    legal: {
-        termsUrl: '',
-        privacyUrl: '',
+    business: {
+        legalName: '',
+        tradeLicence: '',
+        bin: '',
+        dbid: '',
     },
+
+    /** Set to true after the lawyer approves the text in src/content/legal. Until then each policy shows a draft notice. */
+    policiesApproved: false,
 };
 
 export type TNavLink = { label: string; href: string };
