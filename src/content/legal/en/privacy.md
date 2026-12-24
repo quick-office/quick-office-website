@@ -1,17 +1,13 @@
 ---
-layout: '@/components/layouts/PolicyLayout.astro'
 title: Privacy Policy
 description: What information Quick Office collects, why it is needed, who receives it, how long it is kept and how to ask about your data.
 summary: We collect what is needed to run your account. The business records you enter are yours, and we store them for you. We do not sell your data. You can ask us to see, correct, export or delete it.
 lastUpdated: 2026-12-24
 ---
 
-import Fact from '@/components/legal/Fact.astro';
-import { site } from '@/data/site';
-
 ## Who this covers
 
-This policy covers the Quick Office website and application, provided by <Fact value={site.business.legalName} missing="legal business name" />. For any privacy question, use the [contact page](/contact).
+This policy covers the Quick Office website and application, provided by <mark>legal business name</mark>. For any privacy question, use the [contact page](/contact).
 
 We have two roles:
 

@@ -4,7 +4,7 @@ import type { MarkdownHeading } from 'astro';
 import { site } from '@/data/site';
 import { formatDate } from '@/lib/format-date';
 
-type Props = { lang: 'en' | 'bn'; title: string; summary: string; lastUpdated: Date; headings: MarkdownHeading[] };
+type Props = { lang: 'en' | 'bn'; title: string; description?: string; summary: string; lastUpdated: Date; headings: MarkdownHeading[] };
 
 const { lang, title, summary, lastUpdated, headings } = Astro.props;
 const sections = headings.filter((heading) => heading.depth === 2);

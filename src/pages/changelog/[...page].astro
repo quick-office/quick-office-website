@@ -1,9 +1,8 @@
 ---
 import type { GetStaticPaths, Page } from 'astro';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 import ChangelogDates from '@/components/changelog/ChangelogDates.astro';
-import ChangelogHeading from '@/components/changelog/ChangelogHeading.astro';
 import ChangelogPages from '@/components/changelog/ChangelogPages.astro';
 import FinalCall from '@/components/home/FinalCall.astro';
 import Footer from '@/components/home/Footer.astro';
@@ -22,9 +21,13 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
-const releases = await Promise.all(
-    page.data.map(async (entry) => ({ date: entry.id, ...entry.data, Content: (await render(entry)).Content })),
-);
+
+/** Headings such as "New" repeat for every date, so their automatic ids are taken out. */
+const releases = page.data.map(({ id, data, rendered }) => ({
+    date: id,
+    ...data,
+    html: rendered?.html.replaceAll(/(<h3) id="[^"]*"/g, '$1'),
+}));
 const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : '';
 ---
 
@@ -54,9 +57,10 @@ const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : '';
                                         <Screenshot {...release.screen} sizes="736px" cropped />
                                     </div>
                                 )}
-                                <div class="[&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:leading-relaxed [&_ul]:text-foreground/80 [&_ul]:marker:text-primary">
-                                    <release.Content components={{ h3: ChangelogHeading }} />
-                                </div>
+                                <div
+                                    set:html={release.html}
+                                    class="[&_h3]:mt-8 [&_h3]:font-semibold [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:leading-relaxed [&_ul]:text-foreground/80 [&_ul]:marker:text-primary"
+                                />
                             </article>
                         ))
                     }

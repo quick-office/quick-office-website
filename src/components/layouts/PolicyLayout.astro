@@ -1,5 +1,5 @@
 ---
-import type { MDXInstance, MDXLayoutProps } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
 
 import Footer from '@/components/home/Footer.astro';
 import Header from '@/components/home/Header.astro';
@@ -8,24 +8,18 @@ import PolicyTabs from '@/components/legal/PolicyTabs.astro';
 
 import Layout from './Layout.astro';
 
-/**
- * The layout for the policies written in MDX in src/pages. The Bangla text of terms.mdx is in _terms.bn.mdx.
- * Both languages are on the page, and `?lang=bn` or `?lang=en` decides which one shows.
- */
-type Props = MDXLayoutProps<{ title: string; description: string; summary: string; lastUpdated: string }>;
+/** Both languages are on the page, and `?lang=bn` or `?lang=en` decides which one shows. */
+type Props = Record<'english' | 'bangla', CollectionEntry<'legal'> | undefined>;
 
-const { frontmatter, headings } = Astro.props;
-const { title, description, summary } = frontmatter;
-const lastUpdated = new Date(frontmatter.lastUpdated);
+const { english, bangla } = Astro.props;
+if (!english || !bangla) throw new Error('A policy needs a file in both src/content/legal/en and src/content/legal/bn');
 
-const name = Astro.url.pathname.replaceAll('/', '');
-const translations = import.meta.glob<MDXInstance<{ title: string; summary: string }>>('/src/pages/_*.bn.mdx', { eager: true });
-const bangla = translations[`/src/pages/_${name}.bn.mdx`];
-if (!bangla) throw new Error(`There is no Bangla text at src/pages/_${name}.bn.mdx`);
+const { Content: EnglishText, headings: englishHeadings } = await render(english);
+const { Content: BanglaText, headings: banglaHeadings } = await render(bangla);
 ---
 
-<Layout title={`${title} | Quick Office`} description={description}>
-    <script slot="head" is:inline define:vars={{ banglaTitle: `${bangla.frontmatter.title} | Quick Office` }}>
+<Layout title={`${english.data.title} | Quick Office`} description={english.data.description}>
+    <script slot="head" is:inline define:vars={{ banglaTitle: `${bangla.data.title} | Quick Office` }}>
         if (new URLSearchParams(location.search).get('lang') === 'bn') {
             document.documentElement.lang = 'bn';
             document.title = banglaTitle;
@@ -35,15 +29,11 @@ if (!bangla) throw new Error(`There is no Bangla text at src/pages/_${name}.bn.m
     <main id="main" tabindex="-1" class="outline-none">
         <div class="bn:hidden" lang="en">
             <PolicyTabs lang="en" />
-            <PolicyArticle lang="en" title={title} summary={summary} lastUpdated={lastUpdated} headings={headings}>
-                <slot />
-            </PolicyArticle>
+            <PolicyArticle lang="en" {...english.data} headings={englishHeadings}><EnglishText /></PolicyArticle>
         </div>
         <div class="hidden bn:block" lang="bn">
             <PolicyTabs lang="bn" />
-            <PolicyArticle lang="bn" {...bangla.frontmatter} lastUpdated={lastUpdated} headings={bangla.getHeadings()}>
-                <bangla.Content />
-            </PolicyArticle>
+            <PolicyArticle lang="bn" {...bangla.data} headings={banglaHeadings}><BanglaText /></PolicyArticle>
         </div>
     </main>
     <div class="contents print:hidden" lang="en"><Footer /></div>
