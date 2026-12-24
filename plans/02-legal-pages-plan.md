@@ -61,6 +61,7 @@ Add the legal and business pages Quick Office needs before it takes customers an
 ## 4. Files
 
 - `src/pages/terms.mdx`, `privacy.mdx` and `refund-policy.mdx`: one MDX file per policy, so you or a lawyer can edit the text without touching code. The title, description, summary and last updated date are at the top of each file.
+- `src/pages/_terms.bn.mdx`, `_privacy.bn.mdx` and `_refund-policy.bn.mdx`: the Bangla text. `?lang=bn` or `?lang=en` decides which one shows.
 - `src/components/legal/`: `PolicyArticle.astro` (the shared reading layout) and `ContactDetails.astro`.
 - `src/pages/contact.astro` and `src/pages/changelog/[...page].astro`: the other two pages.
 - `src/components/layouts/PolicyLayout.astro`: the page around each policy.
@@ -99,7 +100,8 @@ App changes are a separate job. The first one should be small: point the two emp
 
 - [x] First drafts, with every missing fact clearly marked
 - [ ] Your review, then the lawyer's review
-- [ ] The lawyer confirms that English only is enough. The Digital Commerce Guidelines 2021 reportedly ask for sales and refund terms in Bangla, and we don't know if that covers software subscriptions.
+- [x] Bangla versions, opened with `?lang=bn`
+- [ ] The lawyer approves the Bangla text too, and confirms which language counts if they differ. The Digital Commerce Guidelines 2021 reportedly ask for sales and refund terms in Bangla, and we don't know if that covers software subscriptions.
 - [ ] The lawyer approves and no marker is left.
 
 ### Phase 4: Launch
@@ -114,13 +116,14 @@ The pages and their footer links are always part of the site. Until `policiesApp
 
 - **Copied policies:** text from another company would describe the wrong service. These are written from this app.
 - **Policies going out of date:** adding analytics, a new email service or auto-renewal means updating the pages and their date.
+- **Two languages:** every change must be made in both the English and the Bangla file.
 
 ## 8. Decisions for you
 
 1. **Refunds:** my suggestion is a full refund within 7 days of a first payment, no refund for part-used periods after that, and always a refund for duplicate payments. Is that right for you?
 2. **Data after expiry:** I suggest keeping it for 12 months so customers can return, then deleting it after an email warning. Ask the lawyer whether accounting records must be kept longer.
 3. **Activity logs:** I suggest keeping them for 2 years.
-4. **Language:** decided, English only. The lawyer should confirm this is enough under the guidelines in section 1.
+4. **Language:** decided, English and Bangla. My suggestion is that the English version counts if they differ.
 5. **Business details:** what are the legal name, address, phone, email, trade licence, BIN and DBID?
 
 ## Not in this plan

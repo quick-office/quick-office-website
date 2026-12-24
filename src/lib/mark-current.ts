@@ -1,7 +1,7 @@
 /** Marks the link in a contents list whose section is being read, and keeps that link in view when the list scrolls. */
 export function markCurrentOnScroll(nav: HTMLElement) {
     const items = [...nav.querySelectorAll<HTMLAnchorElement>('a')].flatMap((link) => {
-        const section = link.pathname === location.pathname && document.getElementById(link.hash.slice(1));
+        const section = link.pathname === location.pathname && document.getElementById(decodeURIComponent(link.hash.slice(1)));
         return section ? [{ link, section }] : [];
     });
     let current: HTMLAnchorElement | undefined;

@@ -1,23 +1,50 @@
 ---
 import { legalLinks } from '@/data/navigation';
 
+type Props = { lang: 'en' | 'bn' };
+
+const { lang } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, '');
+
+const groups = [
+    {
+        label: lang === 'bn' ? 'আইনি পাতা' : 'Legal pages',
+        links: legalLinks.map((link) => ({
+            label: lang === 'bn' ? link.tabBn : link.tab,
+            href: lang === 'bn' ? `${link.href}?lang=bn` : link.href,
+            isCurrent: link.href === current,
+            lang,
+        })),
+    },
+    {
+        label: lang === 'bn' ? 'ভাষা' : 'Language',
+        links: [
+            { label: 'English', href: '?lang=en', isCurrent: lang === 'en', lang: 'en' },
+            { label: 'বাংলা', href: '?lang=bn', isCurrent: lang === 'bn', lang: 'bn' },
+        ],
+    },
+];
 ---
 
-<nav aria-label="Legal pages" class="shell pt-8 md:pt-12 print:hidden">
-    <ul class="flex w-full gap-1 rounded-xl border bg-muted p-1 sm:w-fit">
-        {
-            legalLinks.map((link) => (
-                <li class="flex-1 sm:flex-none">
-                    <a
-                        href={link.href}
-                        aria-current={link.href === current ? 'page' : undefined}
-                        class="block rounded-lg px-3 py-2 text-center font-medium whitespace-nowrap text-foreground/75 transition-colors hover:text-primary aria-[current=page]:bg-background aria-[current=page]:text-primary aria-[current=page]:shadow-sm sm:px-5"
-                    >
-                        {link.tab}
-                    </a>
-                </li>
-            ))
-        }
-    </ul>
-</nav>
+<div class="shell flex flex-wrap justify-between gap-3 pt-8 md:pt-12 print:hidden">
+    {
+        groups.map((group) => (
+            <nav aria-label={group.label} class="w-full sm:w-auto">
+                <ul class="flex gap-1 rounded-xl border bg-muted p-1">
+                    {group.links.map((link) => (
+                        <li class="flex-1 sm:flex-none">
+                            <a
+                                href={link.href}
+                                lang={link.lang}
+                                aria-current={link.isCurrent ? 'page' : undefined}
+                                class="block rounded-lg px-3 py-2 text-center font-medium whitespace-nowrap text-foreground/75 transition-colors hover:text-primary aria-[current=page]:bg-background aria-[current=page]:text-primary aria-[current=page]:shadow-sm sm:px-5"
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+        ))
+    }
+</div>
