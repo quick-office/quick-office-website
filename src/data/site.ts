@@ -8,7 +8,7 @@ export const site = {
     registerUrl: `${APP_URL}/register`,
     loginUrl: `${APP_URL}/login`,
 
-    /** Leave a value empty and the live site hides it. */
+    /** An empty value shows as "To add" on the contact page. */
     contact: {
         email: '',
         phone: '',

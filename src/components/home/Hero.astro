@@ -4,7 +4,6 @@ import { Play } from 'lucide-react';
 import overviewImage from '@/assets/screens/01-overview.png';
 import { buttonLink } from '@/lib/button-link';
 import { site } from '@/data/site';
-import { featuredVideo } from '@/data/videos';
 
 import Screenshot from './Screenshot.astro';
 ---
@@ -25,16 +24,10 @@ import Screenshot from './Screenshot.astro';
             <a href={site.registerUrl} class={buttonLink({ size: 'xl' })}>
                 Start free trial
             </a>
-            {featuredVideo ? (
-                <a href="#watch-demo" class={buttonLink({ variant: 'outline', size: 'xl' })}>
-                    <Play className="fill-current" />
-                    Watch demo
-                </a>
-            ) : (
-                <a href="#features" class={buttonLink({ variant: 'outline', size: 'xl' })}>
-                    See the features
-                </a>
-            )}
+            <a href="#watch-demo" class={buttonLink({ variant: 'outline', size: 'xl' })}>
+                <Play className="fill-current" />
+                Watch demo
+            </a>
         </div>
         <p class="mt-5 text-sm text-foreground/75">30 days free. All features. No automatic charges.</p>
 

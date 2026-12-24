@@ -54,9 +54,9 @@ const Cover = ({ video, large }: { video: TGalleryVideo; large?: boolean }) => (
         >
             <PlayIcon className={cn('translate-x-px fill-current', large ? 'size-7' : 'size-5')} />
         </span>
-        {video.length && (
+        {(video.length || !video.source) && (
             <span className="absolute right-3 bottom-3 rounded-md bg-foreground px-2 py-1 text-xs text-white tabular-nums">
-                {video.length}
+                {video.source ? video.length : 'Coming soon'}
             </span>
         )}
     </span>
@@ -66,7 +66,7 @@ const Player = ({ video }: { video: TGalleryVideo }) => {
     if (!video.source) {
         return (
             <div className="grid aspect-video place-items-center rounded-lg bg-muted p-6 text-center text-base">
-                Not published yet. Add its source in src/data/videos.ts.
+                This video is coming soon.
             </div>
         );
     }

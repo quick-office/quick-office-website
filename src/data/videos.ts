@@ -26,8 +26,7 @@ export type TVideo = {
     /** An image from `src/assets/`. Without one, a branded cover is drawn. */
     cover?: ImageMetadata;
     /**
-     * `null` until the video is ready. The live site hides those entries; `bun run dev` shows them
-     * as "Not published yet" so the layout can be checked.
+     * `null` until the video is ready. Until then it shows as "Coming soon".
      *
      * YouTube: { type: 'youtube', id: 'VIDEO_ID' }
      * Own file in `public/videos/`: { type: 'file', src: '/videos/tour.mp4' }
@@ -38,7 +37,7 @@ export type TVideo = {
 };
 
 /** The cards and the filters on the page follow this order. */
-const videos: TVideo[] = [
+export const videos: TVideo[] = [
     {
         id: 'product-tour',
         title: 'Quick Office product tour',
@@ -121,7 +120,3 @@ const videos: TVideo[] = [
         source: null,
     },
 ];
-
-/** What this build shows: finished videos only, plus drafts while developing. */
-export const visibleVideos = videos.filter((video) => video.source || import.meta.env.DEV);
-export const featuredVideo = visibleVideos.find((video) => video.featured);
