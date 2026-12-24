@@ -23,11 +23,11 @@ const shownWays = ways.filter(isShown);
 const shownDetails = details.filter(isShown);
 ---
 
-<div class="shell py-12 md:py-20">
+<div class="shell py-12 md:py-20 print:py-0">
     <h1 class="section-title">Contact us</h1>
     <p class="section-lead">Ask about your account, a payment, your data or anything else about Quick Office.</p>
 
-    <ul class="mt-10 grid gap-5 md:grid-cols-3">
+    <ul class="mt-10 grid gap-5 md:grid-cols-3 print:mt-6 print:grid-cols-3">
         {
             shownWays.map((way) => (
                 <li class="rounded-2xl border p-6">
@@ -46,7 +46,7 @@ const shownDetails = details.filter(isShown);
         }
     </ul>
 
-    <div class="mt-12 grid gap-12 lg:grid-cols-2">
+    <div class="mt-12 grid gap-12 lg:grid-cols-2 print:mt-8 print:gap-8">
         <section>
             <h2 class="text-2xl font-semibold tracking-tight">Help us answer faster</h2>
             <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-foreground/80 marker:text-primary">

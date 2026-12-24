@@ -13,6 +13,7 @@ Add the legal and business pages Quick Office needs before it takes customers an
 ## 2. Pages to add
 
 ### Terms of Service: `/terms`
+
 - Who we are, who can open an account, and what the owner is responsible for.
 - Trial: 30 days, all features, 1 user. Plans: 3, 10 or unlimited users.
 - Payment: each one covers 30 days, renewed by hand through SSLCommerz, with no automatic charges.
@@ -22,6 +23,7 @@ Add the legal and business pages Quick Office needs before it takes customers an
 - Quick Office is a tool, not an accountant or tax adviser. The customer checks their own VAT and tax figures.
 
 ### Privacy Policy: `/privacy`
+
 - **What we collect:** account details, company details, business records, and IP address and browser type.
 - **Two roles:** we decide how account data is used. For the employees, customers and suppliers a company enters, that company decides and we store it for them.
 - **Who receives data:** SSLCommerz gets the name, email, phone, address and amount for payments. Also list the hosting, email and font services.
@@ -30,18 +32,21 @@ Add the legal and business pages Quick Office needs before it takes customers an
 - **Cookies:** sign-in, appearance and sidebar settings in the app. The website has no analytics, and YouTube loads only after a visitor plays a video. A section here is enough; no separate cookie page or banner for now.
 
 ### Refund and Cancellation Policy: `/refund-policy`
+
 - How to stop: do not renew. Nothing is charged automatically.
 - When a refund is given, how to ask, and how long it takes.
 - Duplicate or failed payments where money was taken.
 - The app has no refund feature, so refunds would be handled by hand through SSLCommerz.
 
 ### Contact: `/contact`
+
 - Legal business name, address, phone, email, support hours.
 - Trade licence, BIN and DBID numbers, if the lawyer confirms they must be shown.
 - Separate contacts for support, billing and privacy requests, if you want them.
 - No contact form in this plan; email, phone and WhatsApp links are enough to start.
 
 ### Changelog: `/changelog`
+
 - New features, improvements and fixes by date. Each date is the day the work was merged into the application's main branch.
 - Public now, because it needs no legal approval. Each date has its own file in `src/content/changelog/`, such as `2026-12-22.mdx`. The page shows five dates at a time, with those dates and links to newer and older pages in the sidebar.
 
@@ -78,22 +83,27 @@ App changes are a separate job. The first one should be small: point the two emp
 ## 6. Build phases
 
 ### Phase 1: Decisions and facts
+
 - [ ] Business details and the answers to section 8
 - [ ] Hosting country, email service and other services that receive data
 - [ ] No policy needs a guess.
 
 ### Phase 2: Pages
+
 - [x] Legal layout, Markdown files and contact page
 - [x] Footer and pricing links
 - [x] Changelog page
-- [ ] All four pages work from 360px to 1440px, by keyboard, and in print.
+- [x] All four pages work from 360px to 1440px, by keyboard, and in print.
 
 ### Phase 3: Text
+
 - [x] First drafts, with every missing fact clearly marked
 - [ ] Your review, then the lawyer's review
+- [ ] The lawyer confirms that English only is enough. The Digital Commerce Guidelines 2021 reportedly ask for sales and refund terms in Bangla, and we don't know if that covers software subscriptions.
 - [ ] The lawyer approves and no marker is left.
 
 ### Phase 4: Launch
+
 - [ ] App sign-up links point to the live pages
 - [ ] Lint, build, link check, Lighthouse, sitemap
 - [ ] A new customer can read every policy before signing up.

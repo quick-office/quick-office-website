@@ -6,7 +6,7 @@ import ContactDetails from '@/components/legal/ContactDetails.astro';
 ---
 
 <Layout title="Contact us | Quick Office" description="How to reach Quick Office about your account, payments, data or support.">
-    <Header />
+    <div class="contents print:hidden"><Header /></div>
     <main id="main" tabindex="-1" class="outline-none"><ContactDetails /></main>
-    <Footer />
+    <div class="contents print:hidden"><Footer /></div>
 </Layout>
