@@ -17,7 +17,7 @@ import { MobileMenu } from './MobileMenu';
                 headerLinks.map((link) => (
                     <a
                         href={link.href}
-                        class="rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
+                        class="rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-foreground/80 underline-offset-4 transition-colors hover:bg-accent hover:text-accent-foreground hover:underline"
                     >
                         {link.label}
                     </a>
@@ -27,7 +27,7 @@ import { MobileMenu } from './MobileMenu';
         <div class="ml-auto flex items-center gap-1 sm:gap-2">
             <a
                 href={site.loginUrl}
-                class={buttonLink({ variant: 'ghost', className: 'hidden h-10 px-4 text-[0.9375rem] lg:inline-flex' })}
+                class={buttonLink({ variant: 'ghost', className: 'hidden h-10 px-4 text-[0.9375rem] lg:inline-flex underline-offset-4 hover:underline' })}
             >
                 Log in
             </a>

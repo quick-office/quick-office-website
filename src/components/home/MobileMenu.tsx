@@ -27,7 +27,7 @@ export const MobileMenu = ({ links, loginUrl, registerUrl }: Props) => {
                             key={link.href}
                             href={link.href}
                             onClick={() => setOpen(false)}
-                            className="rounded-lg px-3 py-3 text-lg font-medium hover:bg-accent"
+                            className="rounded-lg px-3 py-3 text-lg font-medium underline-offset-4 hover:bg-accent hover:underline"
                         >
                             {link.label}
                         </a>
