@@ -10,6 +10,7 @@ import Header from '@/components/home/Header.astro';
 import Hero from '@/components/home/Hero.astro';
 import Modules from '@/components/home/Modules.astro';
 import Videos from '@/components/home/Videos.astro';
+import Vouchers from '@/components/home/Vouchers.astro';
 import Layout from '@/components/layouts/Layout.astro';
 import { faqs } from '@/data/faq';
 import { visibleVideos } from '@/data/videos';
@@ -34,6 +35,7 @@ const faqSchema = {
         <Hero />
         <Facts />
         <Modules />
+        <Vouchers />
         <CloserLook />
         {hasVideos && <Videos />}
         <Audiences />

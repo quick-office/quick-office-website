@@ -26,6 +26,10 @@ export const faqs: TFaq[] = [
         answer: 'Yes. You can set permissions for each member, down to viewing, creating, updating or deleting a type of record.',
     },
     {
+        question: 'Do I have to write every voucher by hand?',
+        answer: 'No. Saved invoices, supplier bills, payments and stock issues create their own vouchers. You can still write cash, bank and journal vouchers yourself.',
+    },
+    {
         question: 'Can I export to PDF and Excel?',
         answer: 'Yes. Lists and reports can be exported, and documents such as invoices can carry your company letterhead.',
     },

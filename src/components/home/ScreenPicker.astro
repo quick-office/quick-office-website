@@ -1,0 +1,54 @@
+---
+import type { TScreen } from '@/data/audiences';
+
+import { Image } from 'astro:assets';
+
+import Screenshot from './Screenshot.astro';
+
+/** One large screen with small ones below to choose from. `group` must be unique on the page. */
+type Props = { screens: TScreen[]; group: string; sizes: string };
+
+const { screens, group, sizes } = Astro.props;
+const visibleWhenChosen = [
+    'group-has-[[value="0"]:checked]/screens:block',
+    'group-has-[[value="1"]:checked]/screens:block',
+    'group-has-[[value="2"]:checked]/screens:block',
+    'group-has-[[value="3"]:checked]/screens:block',
+    'group-has-[[value="4"]:checked]/screens:block',
+];
+---
+
+<div class="group/screens min-w-0">
+    {
+        screens.map((screen, index) => (
+            <div class:list={['hidden', visibleWhenChosen[index]]}>
+                <Screenshot image={screen.image} alt={screen.alt} sizes={sizes} cropped />
+            </div>
+        ))
+    }
+    <fieldset class:list={['mt-4 grid grid-cols-3 gap-3', screens.length > 3 ? 'sm:grid-cols-5' : 'sm:gap-4']}>
+        <legend class="sr-only">Choose a screen</legend>
+        {
+            screens.map((screen, index) => (
+                <label class="cursor-pointer overflow-hidden rounded-lg border bg-white transition-colors hover:border-primary/50 has-checked:border-primary has-checked:text-primary has-checked:ring-1 has-checked:ring-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+                    <input
+                        type="radio"
+                        name={group}
+                        value={index}
+                        checked={index === 0}
+                        autocomplete="off"
+                        class="sr-only"
+                    />
+                    <Image
+                        src={screen.image}
+                        alt=""
+                        width={480}
+                        loading="lazy"
+                        class="aspect-[1345/734] w-full object-cover object-left-top"
+                    />
+                    <span class="block border-t px-2 py-2 text-center text-xs font-medium sm:text-sm">{screen.title}</span>
+                </label>
+            ))
+        }
+    </fieldset>
+</div>

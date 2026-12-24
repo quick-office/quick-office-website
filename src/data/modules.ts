@@ -21,7 +21,7 @@ export const modules: TModule[] = [
         icon: Landmark,
         tile: 'bg-green-100 text-green-700',
         summary: 'Proper double-entry books, from the first voucher to the trial balance.',
-        features: ['Chart of accounts and vouchers', 'Journal and account books', 'Cost centers and cost analysis'],
+        features: ['Cash, bank and journal vouchers', 'Journal and account books', 'Cost centers and cost analysis'],
     },
     {
         id: 'sales',

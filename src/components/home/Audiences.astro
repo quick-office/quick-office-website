@@ -17,10 +17,10 @@ const tabs = audiences.map(({ id, label }) => ({ id, label }));
 
         <div class="mt-10 hidden lg:block">
             <AudienceTabs client:visible items={tabs}>
-                <AudiencePanel slot="trading" audience={trading} />
-                <AudiencePanel slot="services" audience={services} />
-                <AudiencePanel slot="retail" audience={retail} />
-                <AudiencePanel slot="teams" audience={teams} />
+                <AudiencePanel slot="trading" audience={trading} group="trading-tab" />
+                <AudiencePanel slot="services" audience={services} group="services-tab" />
+                <AudiencePanel slot="retail" audience={retail} group="retail-tab" />
+                <AudiencePanel slot="teams" audience={teams} group="teams-tab" />
             </AudienceTabs>
         </div>
 
@@ -33,7 +33,7 @@ const tabs = audiences.map(({ id, label }) => ({ id, label }));
                             <ChevronDown className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
                         </summary>
                         <div class="pb-8">
-                            <AudiencePanel audience={audience} />
+                            <AudiencePanel audience={audience} group={`${audience.id}-list`} />
                         </div>
                     </details>
                 ))
