@@ -1,6 +1,5 @@
 import type { ImageMetadata } from 'astro';
 
-import overviewImage from '@/assets/screens/01-overview.png';
 import invoiceImage from '@/assets/screens/02-invoice.png';
 import stockLedgerImage from '@/assets/screens/03-stock-ledger.png';
 import profitLossImage from '@/assets/screens/04-profit-loss.png';
@@ -11,6 +10,7 @@ import assetAllocationsImage from '@/assets/screens/08-asset-allocations.png';
 import permissionsImage from '@/assets/screens/09-permissions.png';
 import inventorySummaryImage from '@/assets/screens/10-inventory-summary.png';
 import supplierPaymentsImage from '@/assets/screens/11-supplier-payments.png';
+import deliveryChallanImage from '@/assets/screens/17-delivery-challan.png';
 
 export type TScreen = { image: ImageMetadata; title: string; alt: string };
 
@@ -33,8 +33,8 @@ export const audiences: TAudience[] = [
         modules: ['Inventory', 'Sales & Invoicing', 'Customer Due report'],
         screens: [
             { image: customerDueImage, title: 'Customer Due', alt: 'Customer Due report showing what each customer owes by days overdue' },
+            { image: deliveryChallanImage, title: 'Delivery Challan', alt: 'Delivery challan with the customer, delivered items and quantities' },
             { image: stockLedgerImage, title: 'Stock Ledger', alt: 'Stock Ledger listing each stock movement with its running balance' },
-            { image: overviewImage, title: 'Overview', alt: 'Overview showing assets, liabilities, revenue, expenses and invoice status' },
         ],
     },
     {
