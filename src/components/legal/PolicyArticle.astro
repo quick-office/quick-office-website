@@ -2,12 +2,13 @@
 import type { MarkdownHeading } from 'astro';
 
 import { site } from '@/data/site';
+import { formatDate } from '@/lib/format-date';
 
 type Props = { title: string; summary: string; lastUpdated: Date; headings: MarkdownHeading[] };
 
 const { title, summary, lastUpdated, headings } = Astro.props;
 const sections = headings.filter((heading) => heading.depth === 2);
-const date = lastUpdated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const date = formatDate(lastUpdated);
 ---
 
 <div class="shell grid gap-x-16 pt-8 pb-12 md:pt-12 md:pb-20 lg:grid-cols-[minmax(0,42rem)_15rem] lg:justify-between print:block print:py-0">
@@ -52,22 +53,7 @@ const date = lastUpdated.toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 </div>
 
 <script>
-    /** Marks the section being read in the "On this page" list. */
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-contents] a')];
-    const headings = links.map((link) => document.getElementById(link.hash.slice(1)));
+    import { markCurrentOnScroll } from '@/lib/mark-current';
 
-    function markCurrent() {
-        const isAtEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-        const passed = headings.findLastIndex((heading) => heading && heading.getBoundingClientRect().top <= 140);
-        const current = isAtEnd ? links.length - 1 : Math.max(passed, 0);
-
-        links.forEach((link, index) => {
-            if (index === current) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
-    }
-
-    markCurrent();
-    window.addEventListener('scroll', markCurrent, { passive: true });
-    window.addEventListener('resize', markCurrent);
+    markCurrentOnScroll(document.querySelector<HTMLElement>('[data-contents]')!);
 </script>

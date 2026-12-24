@@ -1,0 +1,57 @@
+---
+import type { Page } from 'astro';
+
+import { formatDate } from '@/lib/format-date';
+
+/** The dates on this page, with links to the newer and older pages. */
+type Props = { page: Page<{ id: string }> };
+
+const { page } = Astro.props;
+const pageLinkClass =
+    'block py-4 font-semibold whitespace-nowrap text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:py-2 lg:pl-4.5';
+---
+
+<nav
+    data-contents
+    aria-label="Changelog dates"
+    class="sticky top-16 z-20 -mx-5 overflow-x-auto border-b bg-background [scrollbar-width:none] sm:-mx-8 lg:top-24 lg:mx-0 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-x-hidden lg:overflow-y-auto lg:border-b-0"
+>
+    <ul class="flex w-max gap-6 px-5 sm:px-8 lg:block lg:w-auto lg:border-l lg:px-0">
+        {
+            page.url.prev && (
+                <li>
+                    <a href={page.url.prev} rel="prev" class={pageLinkClass}>
+                        &larr; Newer
+                    </a>
+                </li>
+            )
+        }
+        {
+            page.data.map(({ id }) => (
+                <li>
+                    <a
+                        href={`#${id}`}
+                        class="block border-b-2 border-transparent py-4 whitespace-nowrap text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current=location]:border-primary aria-[current=location]:font-medium aria-[current=location]:text-primary lg:border-b-0 lg:border-l-2 lg:py-2 lg:pl-4"
+                    >
+                        <time datetime={id}>{formatDate(id)}</time>
+                    </a>
+                </li>
+            ))
+        }
+        {
+            page.url.next && (
+                <li>
+                    <a href={page.url.next} rel="next" class={pageLinkClass}>
+                        More &rarr;
+                    </a>
+                </li>
+            )
+        }
+    </ul>
+</nav>
+
+<script>
+    import { markCurrentOnScroll } from '@/lib/mark-current';
+
+    markCurrentOnScroll(document.querySelector<HTMLElement>('[data-contents]')!);
+</script>

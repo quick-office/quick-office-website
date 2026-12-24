@@ -43,7 +43,7 @@ Add the legal and business pages Quick Office needs before it takes customers an
 
 ### Changelog: `/changelog`
 - New features, improvements and fixes by date. Each date is the day the work was merged into the application's main branch.
-- Public now, because it needs no legal approval. Each date has its own file in `src/content/changelog/`, such as `2026-12-22.mdx`.
+- Public now, because it needs no legal approval. Each date has its own file in `src/content/changelog/`, such as `2026-12-22.mdx`. The page shows five dates at a time, with those dates and links to newer and older pages in the sidebar.
 
 ## 3. Design
 
@@ -57,7 +57,7 @@ Add the legal and business pages Quick Office needs before it takes customers an
 
 - `src/pages/terms.mdx`, `privacy.mdx` and `refund-policy.mdx`: one MDX file per policy, so you or a lawyer can edit the text without touching code. The title, description, summary and last updated date are at the top of each file.
 - `src/components/legal/`: `PolicyArticle.astro` (the shared reading layout) and `ContactDetails.astro`.
-- `src/pages/contact.astro` and `src/pages/changelog.astro`: the other two pages.
+- `src/pages/contact.astro` and `src/pages/changelog/[...page].astro`: the other two pages.
 - `src/components/layouts/PolicyLayout.astro`: the page around each policy.
 - `src/data/site.ts`: business details in one place, used by the footer, contact page and policies.
 - `src/components/home/Footer.astro`: Legal and Contact links on every page.
