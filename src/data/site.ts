@@ -23,7 +23,7 @@ export const site = {
         dbid: '',
     },
 
-    /** Set to true after the lawyer approves the text in src/content/legal. Until then each policy shows a draft notice. */
+    /** Set to true after the lawyer approves the policies in src/pages. Until then each policy shows a draft notice. */
     policiesApproved: false,
 };
 

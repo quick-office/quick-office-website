@@ -1,0 +1,8 @@
+---
+/** Shows a fact from src/data/site.ts, or a highlighted note while it is still empty. */
+type Props = { value: string; missing: string };
+
+const { value, missing } = Astro.props;
+---
+
+{value || <mark>{missing}</mark>}

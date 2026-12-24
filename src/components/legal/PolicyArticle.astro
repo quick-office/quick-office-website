@@ -1,13 +1,11 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
 
 import { site } from '@/data/site';
 
-type Props = { policy: CollectionEntry<'legal'> };
+type Props = { title: string; summary: string; lastUpdated: Date; headings: MarkdownHeading[] };
 
-const { policy } = Astro.props;
-const { title, summary, lastUpdated } = policy.data;
-const { Content, headings } = await render(policy);
+const { title, summary, lastUpdated, headings } = Astro.props;
 const sections = headings.filter((heading) => heading.depth === 2);
 const date = lastUpdated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -49,7 +47,7 @@ const date = lastUpdated.toLocaleDateString('en-GB', { day: 'numeric', month: 'l
     <div
         class="mt-4 text-[1.0625rem] leading-relaxed text-foreground/85 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary-hover [&_h2]:mt-12 [&_h2]:break-after-avoid [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground [&_li]:pl-1.5 [&_mark]:rounded [&_mark]:bg-amber-200 [&_mark]:px-1 [&_p]:mt-4 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:marker:text-primary"
     >
-        <Content />
+        <slot />
     </div>
 </div>
 

@@ -4,6 +4,8 @@ import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-norma
 import { site } from '@/data/site';
 import '@/styles/main.css';
 
+import BackToTop from './BackToTop.astro';
+
 type Props = { title?: string; description?: string };
 
 const { title = site.title, description = site.description } = Astro.props;
@@ -46,5 +48,6 @@ const image = new URL('/og-image.png', Astro.site);
             Skip to content
         </a>
         <slot />
+        <BackToTop />
     </body>
 </html>

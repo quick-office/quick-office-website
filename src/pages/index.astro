@@ -31,7 +31,7 @@ const faqSchema = {
 <Layout>
     <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
     <Header />
-    <main id="main">
+    <main id="main" tabindex="-1" class="outline-none">
         <Hero />
         <Facts />
         <Vouchers />

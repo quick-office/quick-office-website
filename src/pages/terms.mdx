@@ -1,13 +1,17 @@
 ---
+layout: '@/components/layouts/PolicyLayout.astro'
 title: Terms of Service
 description: The terms for using Quick Office, covering accounts, the free trial, plans, payments, your data and responsibilities.
 summary: You get a 30-day free trial, then pay for 30 days at a time with no automatic charges. Your data stays yours. You are responsible for who you give access to and for checking your own accounts and tax figures.
 lastUpdated: 2026-12-24
 ---
 
+import Fact from '@/components/legal/Fact.astro';
+import { site } from '@/data/site';
+
 ## Who we are
 
-Quick Office is financial management software provided by <mark>legal business name</mark> ("we", "us"). You can reach us through the [contact page](/contact).
+Quick Office is financial management software provided by <Fact value={site.business.legalName} missing="legal business name" /> ("we", "us"). You can reach us through the [contact page](/contact).
 
 These terms are an agreement between us and the company or person that opens an account ("you"). By creating an account, you accept them. If you accept for a company, you confirm that you are allowed to do so.
 

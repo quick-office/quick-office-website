@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import type { MDXLayoutProps } from 'astro';
 
 import Footer from '@/components/home/Footer.astro';
 import Header from '@/components/home/Header.astro';
@@ -8,19 +8,20 @@ import PolicyTabs from '@/components/legal/PolicyTabs.astro';
 
 import Layout from './Layout.astro';
 
-/** The file name in src/content/legal, without `.md`. */
-type Props = { id: string };
+/** The layout for the policies written in MDX in src/pages. */
+type Props = MDXLayoutProps<{ title: string; description: string; summary: string; lastUpdated: string }>;
 
-const { id } = Astro.props;
-const policy = await getEntry('legal', id);
-if (!policy) throw new Error(`There is no policy at src/content/legal/${id}.md`);
+const { frontmatter, headings } = Astro.props;
+const { title, description, summary, lastUpdated } = frontmatter;
 ---
 
-<Layout title={`${policy.data.title} | Quick Office`} description={policy.data.description}>
+<Layout title={`${title} | Quick Office`} description={description}>
     <div class="contents print:hidden"><Header /></div>
-    <main id="main">
+    <main id="main" tabindex="-1" class="outline-none">
         <PolicyTabs />
-        <PolicyArticle policy={policy} />
+        <PolicyArticle title={title} summary={summary} lastUpdated={new Date(lastUpdated)} headings={headings}>
+            <slot />
+        </PolicyArticle>
     </main>
     <div class="contents print:hidden"><Footer /></div>
 </Layout>

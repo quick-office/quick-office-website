@@ -55,10 +55,9 @@ Add the legal and business pages Quick Office needs before it takes customers an
 
 ## 4. Files
 
-- `src/content/legal/`: one Markdown file per policy, so you or a lawyer can edit the text without touching code.
-- `src/content.config.ts`: title, description, last updated date and summary for each file.
+- `src/pages/terms.mdx`, `privacy.mdx` and `refund-policy.mdx`: one MDX file per policy, so you or a lawyer can edit the text without touching code. The title, description, summary and last updated date are at the top of each file.
 - `src/components/legal/`: `PolicyArticle.astro` (the shared reading layout) and `ContactDetails.astro`.
-- `src/pages/`: one file per page: `terms.astro`, `privacy.astro`, `refund-policy.astro`, `contact.astro` and `changelog.astro`.
+- `src/pages/contact.astro` and `src/pages/changelog.astro`: the other two pages.
 - `src/components/layouts/PolicyLayout.astro`: the page around each policy.
 - `src/data/site.ts`: business details in one place, used by the footer, contact page and policies.
 - `src/components/home/Footer.astro`: Legal and Contact links on every page.
