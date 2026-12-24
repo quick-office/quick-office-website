@@ -1,0 +1,81 @@
+---
+import { Check } from 'lucide-react';
+
+import { buttonLink } from '@/lib/button-link';
+import { includedInEveryPlan, plans } from '@/data/plans';
+import { site } from '@/data/site';
+---
+
+<section id="pricing" class="section">
+    <div class="shell">
+        <h2 class="section-title">Simple plans that grow with your team.</h2>
+        <p class="section-lead">Every plan has every feature. Pick the one that fits the number of people you have.</p>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+            {
+                plans.map((plan) => (
+                    <article
+                        class:list={[
+                            'relative flex flex-col rounded-2xl border p-7 md:p-8',
+                            plan.recommended &&
+                                'border-primary bg-accent shadow-[0_24px_60px_-28px_rgb(109_86_232/0.55)] ring-1 ring-primary',
+                        ]}
+                    >
+                        <div class="flex items-center justify-between gap-3">
+                            <h3 class="text-xl font-semibold">{plan.name}</h3>
+                            {plan.recommended && (
+                                <span class="rounded-lg bg-primary px-2.5 py-1 text-sm font-medium text-white">
+                                    Recommended
+                                </span>
+                            )}
+                        </div>
+                        <p class="mt-2 text-foreground/75 lg:min-h-12">{plan.description}</p>
+                        <p class="mt-7 flex items-baseline gap-2">
+                            <span class="text-[2.75rem] leading-none font-bold tracking-tight tabular-nums">
+                                ৳{plan.price.toLocaleString('en-US')}
+                            </span>
+                            <span class="text-foreground/75">a month</span>
+                        </p>
+                        <p class="mt-6 flex items-center gap-2.5 border-t pt-6 font-medium">
+                            <Check className="size-5 text-primary" />
+                            {plan.userLimit ? `Up to ${plan.userLimit} users` : 'Unlimited users'}
+                        </p>
+                        <p class="mt-3 mb-8 flex items-center gap-2.5 font-medium">
+                            <Check className="size-5 text-primary" />
+                            All features
+                        </p>
+                        <a
+                            href={site.registerUrl}
+                            aria-label={`Start free trial, ${plan.name} plan`}
+                            class={buttonLink({
+                                variant: plan.recommended ? 'default' : 'outline',
+                                size: 'xl',
+                                className: 'mt-auto w-full',
+                            })}
+                        >
+                            Start free trial
+                        </a>
+                    </article>
+                ))
+            }
+        </div>
+
+        <div class="mt-5 rounded-2xl border p-7 md:p-8">
+            <h3 class="text-lg font-semibold">Every plan includes</h3>
+            <ul class="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+                {
+                    includedInEveryPlan.map((feature) => (
+                        <li class="flex gap-2.5 text-[0.9375rem]">
+                            <Check className="mt-0.5 size-4.5 shrink-0 text-primary" />
+                            {feature}
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+        <p class="mt-6 text-foreground/75">
+            Your account starts with the 30-day trial for 1 user. After that, each payment covers 30 days. Renew when you are
+            ready; we never charge you automatically.
+        </p>
+    </div>
+</section>

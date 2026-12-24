@@ -1,0 +1,65 @@
+---
+import type { TTableScreen } from '@/data/screens';
+
+import Frame from './Frame.astro';
+
+type Props = { screen: TTableScreen; class?: string };
+
+const { screen, class: className } = Astro.props;
+
+const statusClasses: Record<string, string> = {
+    Paid: 'bg-green-100 text-green-800',
+    Due: 'bg-red-100 text-red-800',
+};
+---
+
+<Frame label={`${screen.title} screen`} class={className}>
+    <div class="@container">
+        <div class:list={['border-b px-4 py-3.5', screen.tint]}>
+            <p class="font-semibold">{screen.title}</p>
+            <p class="text-xs text-foreground/75">{screen.description}</p>
+        </div>
+        <table class="w-full text-left text-xs tabular-nums @md:text-[0.8125rem]">
+            <thead>
+                <tr class="border-b text-foreground/70">
+                    {
+                        screen.columns.map((column) => (
+                            <th
+                                class:list={[
+                                    'px-3 py-2.5 font-medium whitespace-nowrap first:pl-4 last:pr-4',
+                                    column.align === 'right' && 'text-right',
+                                    column.wide && 'hidden @lg:table-cell',
+                                ]}
+                            >
+                                {column.label}
+                            </th>
+                        ))
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                {
+                    screen.rows.map((row) => (
+                        <tr class="border-b last:border-0 odd:bg-muted/60">
+                            {row.map((cell, index) => (
+                                <td
+                                    class:list={[
+                                        'px-3 py-2.5 whitespace-nowrap first:pl-4 first:font-medium last:pr-4 last:font-medium',
+                                        screen.columns[index].align === 'right' && 'text-right',
+                                        screen.columns[index].wide && 'hidden @lg:table-cell',
+                                    ]}
+                                >
+                                    {statusClasses[cell] ? (
+                                        <span class:list={['rounded-md px-2 py-0.5', statusClasses[cell]]}>{cell}</span>
+                                    ) : (
+                                        cell
+                                    )}
+                                </td>
+                            ))}
+                        </tr>
+                    ))
+                }
+            </tbody>
+        </table>
+    </div>
+</Frame>

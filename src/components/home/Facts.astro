@@ -1,0 +1,21 @@
+---
+const facts = [
+    { title: '30-day free trial', text: 'Every feature, from day one' },
+    { title: 'All features in every plan', text: 'Choose by team size only' },
+    { title: 'Priced in Taka', text: 'From ৳1,999 a month' },
+    { title: 'Pay with SSLCommerz', text: 'Never charged automatically' },
+];
+---
+
+<section aria-label="At a glance" class="border-y bg-muted">
+    <dl class="shell grid grid-cols-2 gap-x-6 gap-y-7 py-9 lg:grid-cols-4">
+        {
+            facts.map((fact) => (
+                <div>
+                    <dt class="font-semibold md:text-lg">{fact.title}</dt>
+                    <dd class="mt-1 text-sm text-foreground/75 md:text-base">{fact.text}</dd>
+                </div>
+            ))
+        }
+    </dl>
+</section>

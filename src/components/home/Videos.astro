@@ -1,0 +1,13 @@
+---
+import { visibleVideos } from '@/data/videos';
+
+import { VideoGallery } from './VideoGallery';
+---
+
+<section id="videos" class="section">
+    <div class="shell">
+        <h2 class="section-title">See Quick Office in action.</h2>
+        <p class="section-lead mb-10">Short videos that show the real product, one job at a time.</p>
+        <VideoGallery client:visible videos={visibleVideos} />
+    </div>
+</section>

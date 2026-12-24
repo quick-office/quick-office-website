@@ -1,0 +1,25 @@
+---
+/** A browser frame around a drawn product preview. Swap the slot for a real screenshot when one is ready. */
+type Props = { label: string; class?: string };
+
+const { label, class: className } = Astro.props;
+---
+
+<div
+    role="img"
+    aria-label={`${label}. Preview with sample data.`}
+    class:list={[
+        'overflow-hidden rounded-2xl border bg-background shadow-[0_24px_60px_-24px_rgb(31_41_55/0.28)]',
+        className,
+    ]}
+>
+    <div aria-hidden="true">
+        <div class="flex h-9 items-center gap-1.5 border-b bg-muted px-4">
+            <span class="size-2.5 rounded-full bg-foreground/15"></span>
+            <span class="size-2.5 rounded-full bg-foreground/15"></span>
+            <span class="size-2.5 rounded-full bg-foreground/15"></span>
+            <span class="ml-auto text-xs text-foreground/70">Sample data</span>
+        </div>
+        <slot />
+    </div>
+</div>
