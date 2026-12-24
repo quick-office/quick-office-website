@@ -26,7 +26,7 @@ const { page } = Astro.props;
 const releases = page.data.map(({ id, data, rendered }) => ({
     date: id,
     ...data,
-    html: rendered?.html.replaceAll(/(<h3) id="[^"]*"/g, '$1'),
+    html: rendered?.html.replaceAll(/<h3 [^>]*>/g, '<h3>'),
 }));
 const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : '';
 ---
