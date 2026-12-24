@@ -43,7 +43,7 @@ Add the legal and business pages Quick Office needs before it takes customers an
 
 ### Changelog: `/changelog`
 - New features, improvements and fixes by date. Each date is the day the work was merged into the application's main branch.
-- Public now, because it needs no legal approval. Entries are in `src/data/changelog.ts`.
+- Public now, because it needs no legal approval. Each date has its own file in `src/content/changelog/`, such as `2026-12-22.mdx`.
 
 ## 3. Design
 

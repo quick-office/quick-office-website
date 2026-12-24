@@ -1,10 +1,18 @@
 ---
+import { getCollection, render } from 'astro:content';
+
+import ChangelogHeading from '@/components/changelog/ChangelogHeading.astro';
 import FinalCall from '@/components/home/FinalCall.astro';
 import Footer from '@/components/home/Footer.astro';
 import Header from '@/components/home/Header.astro';
 import Screenshot from '@/components/home/Screenshot.astro';
 import Layout from '@/components/layouts/Layout.astro';
-import { releases } from '@/data/changelog';
+
+/** Each file is named after its date, so sorting the names backwards puts the newest first. */
+const entries = (await getCollection('changelog')).sort((a, b) => b.id.localeCompare(a.id));
+const releases = await Promise.all(
+    entries.map(async (entry) => ({ date: entry.id, ...entry.data, Content: (await render(entry)).Content })),
+);
 
 const formatDate = (date: string) =>
     new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -34,23 +42,9 @@ const formatDate = (date: string) =>
                                         <Screenshot {...release.screen} sizes="736px" cropped />
                                     </div>
                                 )}
-                                {[
-                                    { label: 'New', items: release.added },
-                                    { label: 'Improved', items: release.improved },
-                                    { label: 'Fixed', items: release.fixed },
-                                ].map(
-                                    ({ label, items }) =>
-                                        items && (
-                                            <>
-                                                <h3 class="mt-8 font-semibold">{label}</h3>
-                                                <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-foreground/80 marker:text-primary">
-                                                    {items.map((item) => (
-                                                        <li>{item}</li>
-                                                    ))}
-                                                </ul>
-                                            </>
-                                        ),
-                                )}
+                                <div class="[&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:leading-relaxed [&_ul]:text-foreground/80 [&_ul]:marker:text-primary">
+                                    <release.Content components={{ h3: ChangelogHeading }} />
+                                </div>
                             </div>
                         </article>
                     ))
