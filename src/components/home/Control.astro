@@ -1,7 +1,9 @@
 ---
 import { BadgeCheck, History, ShieldCheck, UsersRound } from 'lucide-react';
 
-import ControlScreen from './screens/ControlScreen.astro';
+import permissionsImage from '@/assets/screens/09-permissions.png';
+
+import Screenshot from './Screenshot.astro';
 
 const points = [
     { icon: ShieldCheck, title: 'Permissions per member', text: 'Decide who can view, create, update or delete.' },
@@ -29,7 +31,11 @@ const points = [
             </ul>
         </div>
         <div class="reveal min-w-0 lg:col-span-6">
-            <ControlScreen />
+            <Screenshot
+                image={permissionsImage}
+                alt="Permissions page where a sales member can use Sales & Invoicing and some reports only"
+                sizes="600px"
+            />
         </div>
     </div>
 </section>

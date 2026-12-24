@@ -202,7 +202,7 @@ The logo's text depends on the Urbanist font, which most visitors do not have. C
 
 - [x] FAQ, final call, footer
 - [x] Motion and share image
-- [ ] Real product screens: drawn previews are in place, waiting for screenshots
+- [x] Real product screens from the application, in `src/assets/screens/`
 - [x] Starter files removed
 - [x] All checks in section 8 pass
 

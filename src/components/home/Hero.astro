@@ -1,11 +1,12 @@
 ---
-import { ArrowLeftRight, Check, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 
+import overviewImage from '@/assets/screens/01-overview.png';
 import { buttonLink } from '@/lib/button-link';
 import { site } from '@/data/site';
 import { featuredVideo } from '@/data/videos';
 
-import OverviewScreen from './screens/OverviewScreen.astro';
+import Screenshot from './Screenshot.astro';
 ---
 
 <section class="relative isolate overflow-hidden">
@@ -42,32 +43,13 @@ import OverviewScreen from './screens/OverviewScreen.astro';
         </div>
         <p class="mt-5 text-sm text-foreground/75">30 days free. All features. No automatic charges.</p>
 
-        <div class="relative mt-12 text-left md:mt-16">
-            <OverviewScreen />
-            <div
-                aria-hidden="true"
-                class="absolute -right-3 -bottom-7 hidden items-center gap-3 rounded-xl border bg-white py-3 pr-5 pl-3 text-sm shadow-xl lg:flex xl:-right-8"
-            >
-                <span class="grid size-9 place-items-center rounded-lg bg-green-100 text-green-700">
-                    <Check className="size-4.5" />
-                </span>
-                <span>
-                    <span class="block font-semibold">INV-0048 paid</span>
-                    <span class="block text-foreground/75 tabular-nums">833,750.00 received</span>
-                </span>
-            </div>
-            <div
-                aria-hidden="true"
-                class="absolute bottom-16 -left-8 hidden items-center gap-3 rounded-xl border bg-white py-3 pr-5 pl-3 text-sm shadow-xl min-[1360px]:-left-20 min-[1360px]:flex"
-            >
-                <span class="grid size-9 place-items-center rounded-lg bg-yellow-100 text-yellow-700">
-                    <ArrowLeftRight className="size-4.5" />
-                </span>
-                <span>
-                    <span class="block font-semibold">12 laptops moved</span>
-                    <span class="block text-foreground/75">Main Store to Uttara</span>
-                </span>
-            </div>
+        <div class="mt-12 text-left md:mt-16">
+            <Screenshot
+                image={overviewImage}
+                alt="Quick Office overview showing assets, liabilities, revenue, expenses and invoice status"
+                sizes="1216px"
+                eager
+            />
         </div>
     </div>
 </section>
