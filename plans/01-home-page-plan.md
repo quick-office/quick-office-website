@@ -76,13 +76,20 @@ Do not claim: a mobile app, payroll, bank sync, automatic monthly depreciation, 
 - Four short facts: 30-day free trial, all features in every plan, prices in Taka, payment through SSLCommerz.
 - This takes the place of a customer logo row until there are real logos to show.
 
-### 4.4 Modules
+### 4.4 Vouchers, the core
+
+- Heading: "Every taka starts with a voucher." It comes right after the facts strip, before the modules.
+- The flow: your daily work, one voucher, your books. Each action shows the voucher type it creates.
+- Below it: the five voucher types, and the voucher screens to click through.
+- Store transfers and asset allocations do not create vouchers, so the page must not say that everything does.
+
+### 4.5 Modules
 
 - Heading: "Everything your office runs on."
 - Six cards in a mixed-size grid, with Accounts & Finance and Inventory larger. Each has its color, icon, one sentence and three features.
 - On phones they become a single column.
 
-### 4.5 Closer look
+### 4.6 Closer look
 
 Three alternating rows, each with a product screen, a short heading and three points:
 
@@ -90,27 +97,27 @@ Three alternating rows, each with a product screen, a short heading and three po
 2. **Stock across every store:** receive, transfer and issue goods, print the challan, follow every movement in the ledger.
 3. **Reports you can act on:** profit and loss, trial balance, and customer dues by days overdue.
 
-### 4.6 Videos
+### 4.7 Videos
 
 - Heading: "See Quick Office in action."
 - One large main demo, then a grid of short guides: three across on desktop, two on tablets, one on phones.
-- Filters by module: All, Getting started, Accounts, Sales, Inventory, Assets.
+- Filters by module, vouchers first: All, Vouchers, Getting started, Sales, Purchasing, Inventory, Reports.
 - Each card shows a cover image, play button, title and length. Clicking opens the player in a dialog.
-- Suggested first videos: product tour, set up your company, create an invoice, receive a payment, manage stock, read your reports.
+- First videos: product tour, how vouchers work, write a voucher, vouchers created for you, set up your company, create an invoice, receive a payment, pay a supplier, manage stock, read your reports.
 
-### 4.7 Who it is for
+### 4.8 Who it is for
 
 - Tabs: Trading and distribution, Services and agencies, Retail and multi-store, Growing teams.
 - Each tab has a one-line problem, the modules that help, and a matching screen.
 - On phones the tabs become an accordion.
 
-### 4.8 Control and trust
+### 4.9 Control and trust
 
 - Heading: "The right access for the right people."
 - Four points: permissions per member, payment approval, activity logs, roles for owner, admin and member.
 - Visual: the Permissions screen next to a few activity log rows.
 
-### 4.9 Pricing
+### 4.10 Pricing
 
 - Heading: "Simple plans that grow with your team."
 - **Basic, ৳1,999 a month:** up to 3 users. "For small teams getting organised."
@@ -121,7 +128,7 @@ Three alternating rows, each with a product screen, a short heading and three po
 - Note below: "Each payment covers 30 days. Renew when you are ready; we never charge you automatically."
 - On phones, Professional stays in the middle so prices read in order.
 
-### 4.10 FAQ
+### 4.11 FAQ
 
 An accordion with eight questions:
 
@@ -134,7 +141,7 @@ An accordion with eight questions:
 - Can I export to PDF and Excel?
 - Does it support VAT on invoices?
 
-### 4.11 Final call and footer
+### 4.12 Final call and footer
 
 - A solid violet panel: "Start with a clearer view of your business", with the trial and demo buttons.
 - Footer: logo, one-line description, product links, Log in, Register, contact, Terms, Privacy, copyright.

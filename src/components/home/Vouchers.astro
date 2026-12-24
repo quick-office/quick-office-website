@@ -10,6 +10,7 @@ import journalBookImage from '@/assets/screens/15-journal-book.png';
 import trialBalanceImage from '@/assets/screens/16-trial-balance.png';
 
 import ScreenPicker from './ScreenPicker.astro';
+import VoucherFlow from './VoucherFlow.astro';
 
 const types = [
     { code: 'CR', name: 'Cash receipt' },
@@ -20,7 +21,6 @@ const types = [
 ];
 
 const points = [
-    'Invoices, payments and stock issues create their own vouchers',
     'A voucher is saved only when debit and credit match',
     'Keep it as a draft, or post it to update the accounts',
     'Charge each line to a cost center',
@@ -36,16 +36,20 @@ const screens: TScreen[] = [
 ];
 ---
 
-<section id="vouchers" class="section border-t">
+<section id="vouchers" class="section">
     <div class="shell">
         <h2 class="section-title max-w-3xl">Every taka starts with a voucher.</h2>
         <p class="section-lead">
-            Vouchers are the core of Quick Office. Daily work writes most of them for you, and each one flows into the journal,
-            the account books and the trial balance.
+            Sales, purchases, payments, stock and assets all meet in one place. Do the work once, and its voucher carries it into
+            your accounts.
         </p>
-        <div class="mt-10 grid items-center gap-10 md:mt-14 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal mt-10 md:mt-14">
+            <VoucherFlow />
+        </div>
+        <div class="mt-14 grid items-center gap-10 md:mt-20 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-4">
-                <h3 class="text-lg font-semibold">Five voucher types</h3>
+                <h3 class="text-2xl font-semibold tracking-tight">Or write one yourself</h3>
+                <p class="mt-3 leading-relaxed text-foreground/75">Rent, salaries, petty cash and adjustments fit into five voucher types.</p>
                 <ul class="mt-4 flex flex-wrap gap-2">
                     {
                         types.map((type) => (

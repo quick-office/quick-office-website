@@ -24,7 +24,7 @@ export const plans: TPlan[] = [
 ];
 
 export const includedInEveryPlan = [
-    'Accounts, vouchers and cost centers',
+    'Vouchers, accounts and cost centers',
     'Invoices with VAT',
     'Supplier bills and payments',
     'Stock across multiple stores',

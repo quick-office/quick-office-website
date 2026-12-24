@@ -1,7 +1,7 @@
 ---
 import type { TModuleId } from '@/data/modules';
 
-import { Check } from 'lucide-react';
+import { Check, ReceiptText } from 'lucide-react';
 
 import { modules } from '@/data/modules';
 
@@ -29,17 +29,17 @@ const stores = [
 ];
 ---
 
-<section id="features" class="section">
+<section id="features" class="section border-t">
     <div class="shell">
         <h2 class="section-title">Everything your office runs on.</h2>
         <p class="section-lead">
-            Six modules share the same customers, products and accounts, so nobody types the same thing twice.
+            Six modules, one set of books. They share the same customers, products and accounts, and vouchers tie them together.
         </p>
         <div class="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-6">
             {
                 modules.map(({ icon: Icon, ...module }) => (
                     <article class:list={['reveal flex gap-8 rounded-2xl border p-6 md:p-7', spans[module.id]]}>
-                        <div class="flex-1">
+                        <div class="flex flex-1 flex-col">
                             <span class:list={['grid size-11 place-items-center rounded-xl', module.tile]}>
                                 <Icon className="size-5.5" />
                             </span>
@@ -53,6 +53,10 @@ const stores = [
                                     </li>
                                 ))}
                             </ul>
+                            <p class="mt-auto flex gap-2.5 pt-6 text-sm text-foreground/75">
+                                <ReceiptText className="mt-px size-4.5 shrink-0 text-primary" />
+                                {module.voucher}
+                            </p>
                         </div>
                         {module.id === 'accounts' && (
                             <div aria-hidden="true" class="hidden flex-1 self-center rounded-xl border bg-green-50/50 p-4 text-[0.8125rem] tabular-nums lg:block">

@@ -9,23 +9,33 @@ import { cn } from '@/lib/utils';
 /** The hero's "Watch demo" button links here, so it still scrolls to the video without JavaScript. */
 const DEMO_HASH = '#watch-demo';
 
+/** A video with its cover already resized for the page. */
+export type TGalleryVideo = Omit<TVideo, 'cover'> & { coverUrl?: string };
+
 const coverClasses: Record<TVideoCategory, string> = {
+    Vouchers: 'bg-green-100 text-green-900',
     'Getting started': 'bg-violet-100 text-violet-900',
-    Accounts: 'bg-green-100 text-green-900',
     Sales: 'bg-cyan-100 text-cyan-900',
+    Purchasing: 'bg-red-100 text-red-900',
     Inventory: 'bg-yellow-100 text-yellow-900',
     Assets: 'bg-purple-100 text-purple-900',
+    Reports: 'bg-pink-100 text-pink-900',
 };
 
-const Cover = ({ video, large }: { video: TVideo; large?: boolean }) => (
+const Cover = ({ video, large }: { video: TGalleryVideo; large?: boolean }) => (
     <span
         className={cn(
             'relative grid aspect-video w-full place-items-center overflow-hidden rounded-2xl border',
             coverClasses[video.category],
         )}
     >
-        {video.cover ? (
-            <img src={video.cover.src} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+        {video.coverUrl ? (
+            <img
+                src={video.coverUrl}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover object-left-top"
+            />
         ) : (
             <span
                 className={cn(
@@ -52,7 +62,7 @@ const Cover = ({ video, large }: { video: TVideo; large?: boolean }) => (
     </span>
 );
 
-const Player = ({ video }: { video: TVideo }) => {
+const Player = ({ video }: { video: TGalleryVideo }) => {
     if (!video.source) {
         return (
             <div className="grid aspect-video place-items-center rounded-lg bg-muted p-6 text-center text-base">
@@ -77,9 +87,9 @@ const Player = ({ video }: { video: TVideo }) => {
     );
 };
 
-export const VideoGallery = ({ videos }: { videos: TVideo[] }) => {
+export const VideoGallery = ({ videos }: { videos: TGalleryVideo[] }) => {
     const [category, setCategory] = useState<TVideoCategory | 'All'>('All');
-    const [active, setActive] = useState<TVideo | null>(null);
+    const [active, setActive] = useState<TGalleryVideo | null>(null);
 
     const featured = videos.find((video) => video.featured);
     const guides = videos.filter((video) => video !== featured);
@@ -110,6 +120,10 @@ export const VideoGallery = ({ videos }: { videos: TVideo[] }) => {
                     className="group block w-full cursor-pointer rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-ring"
                 >
                     <Cover video={featured} large />
+                    {featured.coverUrl && (
+                        <span className="mt-4 block text-left text-xl font-semibold md:text-2xl">{featured.title}</span>
+                    )}
+                    <span className="mt-1.5 block text-left text-foreground/75 md:text-lg">{featured.description}</span>
                 </button>
             )}
 
@@ -140,8 +154,8 @@ export const VideoGallery = ({ videos }: { videos: TVideo[] }) => {
                                 className="group block w-full cursor-pointer rounded-2xl text-left outline-none focus-visible:ring-4 focus-visible:ring-ring"
                             >
                                 <Cover video={video} />
-                                {video.cover && <span className="mt-3 block text-lg font-semibold">{video.title}</span>}
-                                <span className="mt-2.5 block text-foreground/75">{video.description}</span>
+                                {video.coverUrl && <span className="mt-3 block text-lg font-semibold">{video.title}</span>}
+                                <span className="mt-1 block text-foreground/75">{video.description}</span>
                             </button>
                         </li>
                     ))}
