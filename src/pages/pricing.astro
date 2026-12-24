@@ -1,139 +1,19 @@
 ---
-import { markdownify } from '@/lib/text-converter';
-
-import { SiteLayout } from '@/layouts/site-layout';
-import CallToAction from '@/components/elements/CallToAction.astro';
-import Faq from '@/components/elements/Faq.astro';
-import { Section } from '@/components/ui/section';
-import { Container } from '@/components/ui/container';
-import { PricingCards } from '@/components/parts/pricing-cards';
-
-import Badge from '@/components/elements/Badge.astro';
-import CheckIcon from '@/components/icons/CheckIcon.astro';
-
-const pricingData = {
-    page_header: {
-        badge: 'Pricing',
-        title: 'Pricing Built For Local Business Growth',
-        content: 'Start your free 14-day trial, scale as you grow. No contracts. Cancel anytime.',
-    },
-    comparison: {
-        enable: true,
-        badge: 'Plan Matrix',
-        title: 'Pricing Plans <strong>Comparison</strong>',
-        headers: [{ label: 'Features' }, { label: 'Free' }, { label: 'Basic' }, { label: 'Pro' }],
-        rows: [
-            { feature: 'Monthly Price', values: ['৳0', '৳1,999', '৳4,999'] },
-            { feature: 'Invoice Creation & Management', values: [true, true, true] },
-            { feature: 'Payment Receive History', values: [true, true, true] },
-            { feature: 'Supplier Invoice Management', values: [true, true, true] },
-            { feature: 'Chart of Accounts', values: [false, true, true] },
-            { feature: 'Voucher Creation (Debit/Credit)', values: [false, true, true] },
-            { feature: 'Profit & Loss Reports', values: [false, true, true] },
-            { feature: 'Cost Center Analysis', values: [false, false, true] },
-            { feature: 'Account Distribution Overview', values: [false, false, true] },
-            { feature: 'Journal Book & Account Book', values: [false, false, true] },
-            { feature: 'Team Members', values: ['—', 'Up to 5', 'Up to 20'] },
-            { feature: 'SSLCommerz Payments', values: [false, false, true] },
-            { feature: 'Support', values: ['Community', 'Email Support', 'Priority Support'] },
-        ],
-    },
-};
+import FinalCall from '@/components/home/FinalCall.astro';
+import Footer from '@/components/home/Footer.astro';
+import Header from '@/components/home/Header.astro';
+import Pricing from '@/components/home/Pricing.astro';
+import Layout from '@/components/layouts/Layout.astro';
 ---
 
-<SiteLayout title="Pricing" description="Simple, transparent pricing plans for businesses of every size.">
-    <!-- Page Header -->
-    <Section variant="ph" class="pb-0 relative overflow-hidden">
-        <Container class="relative">
-            <div class="absolute top-0 left-0 w-full">
-                <div class="h-100 w-full overflow-hidden -translate-y-10">
-                    <canvas class="heroSporeCanvas w-full"></canvas>
-                </div>
-            </div>
-            <div class="row justify-center">
-                <div class="mb-10 text-center relative z-10">
-                    <h1
-                        class="mb-6 lg:col-9 mx-auto text-h3 lg:text-h1 [&_strong]:text-primary"
-                        set:html={markdownify(pricingData.page_header.title)}
-                    />
-                    <p class="mb-10 lg:col-6 mx-auto text-text-light text-base">
-                        {pricingData.page_header.content}
-                    </p>
-                </div>
-            </div>
-        </Container>
-
-        <PricingCards />
-    </Section>
-
-    <!-- Comparison Table -->
-    {
-        pricingData.comparison.enable && (
-            <Section class="relative isolate overflow-hidden">
-                <Container>
-                    <div class="flex flex-col gap-10 lg:gap-16">
-                        <div class="flex flex-col items-center gap-y-5 text-center">
-                            <Badge title={pricingData.comparison.badge} />
-                            <h2
-                                class="mx-auto mb-2 text-h3 lg:col-10 lg:text-h2 [&_strong]:text-primary"
-                                set:html={markdownify(pricingData.comparison.title)}
-                            />
-                        </div>
-                        <div class="mb-0">
-                            <div class="overflow-x-auto">
-                                <div class="relative min-w-275 overflow-hidden rounded-3xl border border-border/80 bg-light/70 text-text shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-md">
-                                    <div class="grid grid-cols-[1.2fr_1fr_1fr_1fr] items-center text-sm md:text-base font-primary text-text relative z-10">
-                                        {pricingData.comparison.headers.map((h: any, i: number) => (
-                                            <div
-                                                class={`px-6 py-5 text-h5-sm font-semibold text-text-dark ${i === 0 ? '' : 'text-center'}`}
-                                            >
-                                                {h.label}
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    <div class="relative z-10">
-                                        {pricingData.comparison.rows.map((row: any, i: number) => (
-                                            <div
-                                                class={`grid grid-cols-[1.2fr_1fr_1fr_1fr] items-center border-t border-border/60 ${i % 2 === 0 ? 'bg-black/5' : ''}`}
-                                            >
-                                                <div class="px-6 py-4 text-text-dark">{row.feature}</div>
-                                                {row.values.map((val: any, valIndex: number) => (
-                                                    <div class="px-6 py-4 text-center">
-                                                        {typeof val === 'boolean' ? (
-                                                            val ? (
-                                                                <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/80 shadow-[0_8px_18px_rgba(147,122,255,0.35)]">
-                                                                    <CheckIcon class="h-4 w-4 text-text-dark" />
-                                                                </span>
-                                                            ) : (
-                                                                <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-black/10 ring-1 ring-border/60">
-                                                                    <span class="block h-0.5 w-3 rounded-full bg-black/60" />
-                                                                </span>
-                                                            )
-                                                        ) : (
-                                                            <span
-                                                                class={`font-medium ${valIndex === 1 ? 'text-text-dark' : 'text-text-dark'}`}
-                                                            >
-                                                                {val}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </Container>
-            </Section>
-        )
-    }
-
-    <!-- FAQ -->
-    <Faq />
-
-    <!-- Call to Action -->
-    <CallToAction />
-</SiteLayout>
+<Layout
+    title="Pricing | Quick Office"
+    description="Compare the Basic, Professional and Enterprise plans. Every plan has all features, priced by team size from ৳1,999 a month, with a 30-day free trial."
+>
+    <Header />
+    <main id="main" tabindex="-1" class="outline-none">
+        <Pricing />
+        <FinalCall />
+    </main>
+    <Footer />
+</Layout>

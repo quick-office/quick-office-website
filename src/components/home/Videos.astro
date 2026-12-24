@@ -1,0 +1,26 @@
+---
+import type { TGalleryVideo } from './VideoGallery';
+
+import { getImage } from 'astro:assets';
+
+import { visibleVideos } from '@/data/videos';
+
+import { VideoGallery } from './VideoGallery';
+
+const galleryVideos: TGalleryVideo[] = await Promise.all(
+    visibleVideos.map(async ({ cover, ...video }) => ({
+        ...video,
+        coverUrl:
+            cover &&
+            (await getImage({ src: cover, width: video.featured ? 1920 : 800, format: 'webp', quality: 85 })).src,
+    })),
+);
+---
+
+<section id="videos" class="section">
+    <div class="shell">
+        <h2 class="section-title">See Quick Office in action.</h2>
+        <p class="section-lead mb-10">Short videos that show the real product, one job at a time.</p>
+        <VideoGallery client:visible videos={galleryVideos} />
+    </div>
+</section>

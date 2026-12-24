@@ -1,0 +1,25 @@
+---
+import type { TAudience } from '@/data/audiences';
+
+import ScreenPicker from './ScreenPicker.astro';
+
+/** `group` keeps the choices apart, because each panel is on the page twice (tabs and phone list). */
+type Props = { audience: TAudience; group: string };
+
+const { audience, group } = Astro.props;
+---
+
+<div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-4">
+        <p class="text-xl leading-snug font-semibold text-balance md:text-3xl">{audience.problem}</p>
+        <p class="mt-3 leading-relaxed text-foreground/75 md:text-lg">{audience.answer}</p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+            {audience.modules.map((module) => (
+                <li class="rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground">{module}</li>
+            ))}
+        </ul>
+    </div>
+    <div class="min-w-0 lg:col-span-8">
+        <ScreenPicker screens={audience.screens} group={group} sizes="800px" />
+    </div>
+</div>

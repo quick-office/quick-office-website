@@ -1,20 +1,184 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/noto-sans-bengali';
 
-@plugin '@tailwindcss/forms';
-@plugin '@tailwindcss/typography';
-@plugin 'tailwind-bootstrap-grid';
+/* The site is light only. Keeping `dark` tied to a class nobody sets stops shadcn's dark styles following the device. */
+@custom-variant dark (&:is(.dark *));
 
-@utility corner-squircle {
-    corner-shape: squircle;
+/* The legal pages set the page language to Bangla for ?lang=bn. */
+@custom-variant bn (&:is(html[lang='bn'] *));
+
+/* Figtree has no Taka sign, so this one-character file covers it. */
+@font-face {
+    font-family: 'Taka';
+    src: url('../assets/fonts/taka.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+09F3;
 }
 
-@import './theme.css';
-@import './safe.css';
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Figtree Variable', 'Taka', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: #1f2937;
+    --card: oklch(1 0 0);
+    --card-foreground: #1f2937;
+    --popover: oklch(1 0 0);
+    --popover-foreground: #1f2937;
+    --primary: #6d56e8;
+    --primary-hover: #5b45d1;
+    --primary-foreground: #ffffff;
+    --secondary: #fafafa;
+    --secondary-foreground: #1f2937;
+    --muted: #fafafa;
+    --muted-foreground: oklch(0.552 0.016 285.938);
+    --accent: #f6f5fe;
+    --accent-foreground: #5b45d1;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.92 0.004 286.32);
+    --input: oklch(0.92 0.004 286.32);
+    --ring: #6d56e8;
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.65rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: #6d56e8;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: #6d56e8;
+}
 
 @layer base {
-    @import './base.css';
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        @apply scroll-smooth font-sans;
+        color-scheme: light;
+        scroll-padding-top: 5rem;
+    }
+    body {
+        @apply bg-background text-foreground antialiased;
+    }
+    h1,
+    h2,
+    h3 {
+        @apply text-balance;
+    }
 }
 
-@layer components {
-    @import './animations.css';
+@utility shell {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+}
+
+@utility section {
+    @apply py-16 md:py-24 lg:py-28;
+}
+
+@utility section-title {
+    @apply text-3xl leading-[1.12] font-semibold tracking-tight md:text-[2.75rem];
+}
+
+@utility section-lead {
+    @apply mt-4 max-w-2xl text-base leading-relaxed text-pretty text-foreground/75 md:text-lg;
+}
+
+@utility ledger-grid {
+    background-image:
+        linear-gradient(to right, color-mix(in oklab, var(--primary) 9%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in oklab, var(--primary) 9%, transparent) 1px, transparent 1px);
+    background-size: 5rem 2.5rem;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Motion runs only where the browser supports it and the visitor has not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .reveal {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+        }
+        .header-line {
+            animation: header-line linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 48px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 1.5rem;
+    }
+}
+
+@keyframes header-line {
+    from {
+        border-color: transparent;
+    }
 }

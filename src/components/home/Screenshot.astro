@@ -1,0 +1,37 @@
+---
+import type { ImageMetadata } from 'astro';
+
+import { Image } from 'astro:assets';
+
+/**
+ * A real application screen in a browser frame. On phones it keeps a readable size and is cut off on the right.
+ * `cropped` gives every image the same shape, for places where one replaces another.
+ */
+type Props = { image: ImageMetadata; alt: string; sizes: string; eager?: boolean; cropped?: boolean };
+
+const { image, alt, sizes, eager = false, cropped = false } = Astro.props;
+const widths = [640, 960, 1280, 1920, 2432].filter((width) => width < image.width).concat(image.width);
+---
+
+<div class="overflow-hidden rounded-2xl border bg-background shadow-[0_24px_60px_-24px_rgb(31_41_55/0.28)]">
+    <div aria-hidden="true" class="flex h-9 items-center gap-1.5 border-b bg-muted px-4">
+        <span class="size-2.5 rounded-full bg-foreground/15"></span>
+        <span class="size-2.5 rounded-full bg-foreground/15"></span>
+        <span class="size-2.5 rounded-full bg-foreground/15"></span>
+        <span class="ml-auto text-xs text-foreground/70">Sample data</span>
+    </div>
+    <Image
+        src={image}
+        alt={alt}
+        widths={widths}
+        sizes={`(min-width: 1024px) ${sizes}, (min-width: 720px) 95vw, 480px`}
+        quality={90}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding={eager ? 'sync' : 'async'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        class:list={[
+            'block w-full max-w-none min-w-[40rem] lg:min-w-0',
+            cropped ? 'aspect-[1345/734] h-auto object-cover object-left-top' : 'h-auto',
+        ]}
+    />
+</div>

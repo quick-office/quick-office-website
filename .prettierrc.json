@@ -4,9 +4,9 @@
     "singleAttributePerLine": false,
     "htmlWhitespaceSensitivity": "css",
     "printWidth": 120,
-    "plugins": ["prettier-plugin-organize-imports", "prettier-plugin-tailwindcss", "prettier-plugin-astro"],
+    "plugins": ["prettier-plugin-astro", "prettier-plugin-organize-imports", "prettier-plugin-tailwindcss"],
     "tailwindFunctions": ["clsx", "cn"],
-    "tailwindStylesheet": "./src/styles/main.css",
+    "tailwindStylesheet": "src/styles/main.css",
     "tabWidth": 4,
     "overrides": [
         {
@@ -16,7 +16,7 @@
             }
         },
         {
-            "files": ["*.astro"],
+            "files": "*.astro",
             "options": {
                 "parser": "astro"
             }

@@ -1,0 +1,45 @@
+---
+import logo from '@/assets/vectors/logo.svg?url';
+import { buttonLink } from '@/lib/button-link';
+import { headerLinks } from '@/data/navigation';
+import { site } from '@/data/site';
+
+import { MobileMenu } from './MobileMenu';
+---
+
+<header class="header-line sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
+    <div class="shell flex h-16 items-center gap-3 sm:gap-8">
+        <a href="/" aria-label={`${site.name} home`} class="shrink-0">
+            <img src={logo} alt="" width="143" height="36" class="h-8 w-auto sm:h-9" />
+        </a>
+        <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
+            {headerLinks.map((link) => (
+                <a
+                    href={link.href}
+                    class="px-3 py-2 text-[0.9375rem] font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-primary hover:underline"
+                >
+                    {link.label}
+                </a>
+            ))}
+        </nav>
+        <div class="ml-auto flex items-center gap-1 sm:gap-2">
+            <a
+                href={site.loginUrl}
+                class="hidden px-3 py-2 text-[0.9375rem] font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-primary hover:underline lg:inline-flex"
+            >
+                Log in
+            </a>
+            <a href={site.registerUrl} class={buttonLink({ className: 'h-10 px-3 text-[0.9375rem] sm:px-4' })}>
+                Start free trial
+            </a>
+            <div class="lg:hidden">
+                <MobileMenu
+                    client:media="(max-width: 1023px)"
+                    links={headerLinks}
+                    loginUrl={site.loginUrl}
+                    registerUrl={site.registerUrl}
+                />
+            </div>
+        </div>
+    </div>
+</header>

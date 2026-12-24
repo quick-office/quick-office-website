@@ -1,34 +1,28 @@
-import type { CollectionEntry } from 'astro:content';
-
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { defineCollection } from 'astro:content';
 
-const blogCollection = defineCollection({
-    loader: glob({
-        pattern: '**/index.{md,mdx}',
-        base: 'src/content/blogs',
-        generateId: ({ entry }) => entry.replace(/\/index\.(md|mdx)$/, ''),
-    }),
-    schema: ({ image: img }) =>
+/** One file per date, named like 2026-12-22.md. The name is the date shown on the page. */
+const changelog = defineCollection({
+    loader: glob({ pattern: '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md', base: './src/content/changelog' }),
+    schema: ({ image }) =>
         z.object({
             title: z.string(),
-            description: z.string().optional(),
-            meta_title: z.string().optional(),
-            date: z.coerce.date().optional(),
-            draft: z.boolean().optional(),
-            image: img().optional(),
-            author: z.string().default('Admin'),
-            author_image: z.string().optional(),
-            categories: z.array(z.string()).default(() => ['others']),
-            tags: z.array(z.string()).default(() => ['others']),
-            tag: z.string().optional(),
-            read_time: z.string().optional(),
+            summary: z.string(),
+            screen: z.object({ image: image(), alt: z.string() }).optional(),
         }),
 });
 
-export const collections = {
-    blogs: blogCollection,
-};
+/** One file per policy and language, such as en/terms.md and bn/terms.md. */
+const legal = defineCollection({
+    loader: glob({ pattern: '{en,bn}/*.md', base: './src/content/legal' }),
+    schema: z.object({
+        title: z.string(),
+        /** For search engines, so only the English files need it. */
+        description: z.string().optional(),
+        summary: z.string(),
+        lastUpdated: z.coerce.date(),
+    }),
+});
 
-export type TBlog = CollectionEntry<'blogs'>['data'];
+export const collections = { changelog, legal };

@@ -1,19 +1,12 @@
 {
     "extends": "astro/tsconfigs/strict",
-    "include": [".astro/types.d.ts", "**/*.ts", "**/*.tsx", "**/*.astro"],
-    "exclude": ["node_modules", "dist"],
+    "include": [".astro/types.d.ts", "**/*"],
+    "exclude": ["dist"],
     "compilerOptions": {
-        "target": "es6",
-        "allowJs": true,
-        "strict": true,
-        "forceConsistentCasingInFileNames": true,
-        "noEmit": true,
-        "jsx": "react-jsx",
-        "isolatedModules": true,
-        "incremental": true,
-        "allowSyntheticDefaultImports": true,
         "paths": {
             "@/*": ["./src/*"]
-        }
+        },
+        "jsx": "react-jsx",
+        "jsxImportSource": "react"
     }
 }

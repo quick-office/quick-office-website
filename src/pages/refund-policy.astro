@@ -1,0 +1,10 @@
+---
+import { getEntry } from 'astro:content';
+
+import PolicyLayout from '@/components/layouts/PolicyLayout.astro';
+
+const english = await getEntry('legal', 'en/refund-policy');
+const bangla = await getEntry('legal', 'bn/refund-policy');
+---
+
+<PolicyLayout english={english} bangla={bangla} />

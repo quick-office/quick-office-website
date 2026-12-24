@@ -1,0 +1,43 @@
+---
+import type { Page } from 'astro';
+
+type Props = { page: Page };
+
+const { page } = Astro.props;
+const numbers = Array.from({ length: page.lastPage }, (_, index) => index + 1);
+const linkClass =
+    'flex h-11 min-w-11 items-center justify-center rounded-lg border px-4 transition-colors hover:border-primary hover:text-primary';
+---
+
+{page.lastPage > 1 && (
+    <nav aria-label="Changelog pages" class="flex flex-wrap items-center gap-2 border-t pt-8 font-medium">
+        {page.url.prev && (
+            <a href={page.url.prev} rel="prev" class={linkClass}>
+                Newer
+            </a>
+        )}
+        {numbers.map((number) =>
+            number === page.currentPage ? (
+                <span
+                    aria-current="page"
+                    class="flex size-11 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+                >
+                    {number}
+                </span>
+            ) : (
+                <a
+                    href={number === 1 ? '/changelog' : `/changelog/${number}`}
+                    aria-label={`Page ${number}`}
+                    class={linkClass}
+                >
+                    {number}
+                </a>
+            ),
+        )}
+        {page.url.next && (
+            <a href={page.url.next} rel="next" class={linkClass}>
+                Older
+            </a>
+        )}
+    </nav>
+)}

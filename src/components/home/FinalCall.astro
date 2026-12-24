@@ -1,0 +1,35 @@
+---
+import { buttonLink } from '@/lib/button-link';
+import { site } from '@/data/site';
+import { featuredVideo } from '@/data/videos';
+
+const onPricing = Astro.url.pathname.startsWith('/pricing');
+const secondary = featuredVideo
+    ? { label: 'Watch demo', href: '/#watch-demo' }
+    : onPricing
+      ? { label: 'See the features', href: '/#features' }
+      : { label: 'Compare plans', href: '/pricing' };
+---
+
+<section class="shell pb-16 md:pb-24">
+    <div class="rounded-3xl bg-primary px-6 py-14 text-white sm:px-12 md:py-20">
+        <h2 class="section-title max-w-2xl">Start with a clearer view of your business.</h2>
+        <p class="mt-4 max-w-xl text-lg leading-relaxed">
+            Set up your company today and try every feature free for 30 days.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+                href={site.registerUrl}
+                class={buttonLink({ size: 'xl', className: 'bg-white text-accent-foreground hover:bg-accent' })}
+            >
+                Start free trial
+            </a>
+            <a
+                href={secondary.href}
+                class={buttonLink({ size: 'xl', className: 'border-white/60 hover:bg-primary-hover' })}
+            >
+                {secondary.label}
+            </a>
+        </div>
+    </div>
+</section>

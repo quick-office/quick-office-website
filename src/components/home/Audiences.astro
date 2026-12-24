@@ -1,0 +1,41 @@
+---
+import { ChevronDown } from 'lucide-react';
+
+import { audiences } from '@/data/audiences';
+
+import AudiencePanel from './AudiencePanel.astro';
+import { AudienceTabs } from './AudienceTabs';
+
+const [trading, services, retail, teams] = audiences;
+const tabs = audiences.map(({ id, label }) => ({ id, label }));
+---
+
+<section id="who-it-is-for" class="section border-t">
+    <div class="shell">
+        <h2 class="section-title">Made for the way you do business.</h2>
+        <p class="section-lead">Whatever you sell, start with the parts you need today and add the rest as you grow.</p>
+
+        <div class="mt-10 hidden lg:block">
+            <AudienceTabs client:visible items={tabs}>
+                <AudiencePanel slot="trading" audience={trading} group="trading-tab" />
+                <AudiencePanel slot="services" audience={services} group="services-tab" />
+                <AudiencePanel slot="retail" audience={retail} group="retail-tab" />
+                <AudiencePanel slot="teams" audience={teams} group="teams-tab" />
+            </AudienceTabs>
+        </div>
+
+        <div class="mt-8 border-t lg:hidden">
+            {audiences.map((audience, index) => (
+                <details name="audience" open={index === 0} class="group border-b">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                        {audience.label}
+                        <ChevronDown className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div class="pb-8">
+                        <AudiencePanel audience={audience} group={`${audience.id}-list`} />
+                    </div>
+                </details>
+            ))}
+        </div>
+    </div>
+</section>

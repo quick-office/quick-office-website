@@ -1,0 +1,87 @@
+---
+import type { TScreen } from '@/data/audiences';
+
+import { Check } from 'lucide-react';
+
+import vouchersImage from '@/assets/screens/12-vouchers.png';
+import voucherEntryImage from '@/assets/screens/13-voucher-entry.png';
+import journalVoucherImage from '@/assets/screens/14-journal-voucher.png';
+import journalBookImage from '@/assets/screens/15-journal-book.png';
+import trialBalanceImage from '@/assets/screens/16-trial-balance.png';
+
+import ScreenPicker from './ScreenPicker.astro';
+import VoucherFlow from './VoucherFlow.astro';
+
+const types = [
+    { code: 'CR', name: 'Cash receipt' },
+    { code: 'CP', name: 'Cash payment' },
+    { code: 'BR', name: 'Bank receipt' },
+    { code: 'BP', name: 'Bank payment' },
+    { code: 'JV', name: 'Journal' },
+];
+
+const points = [
+    'A voucher is saved only when debit and credit match',
+    'Keep it as a draft, or post it to update the accounts',
+    'Charge each line to a cost center',
+    'Print it on your letterhead, or export to PDF and Excel',
+];
+
+const screens: TScreen[] = [
+    { image: vouchersImage, title: 'Vouchers', alt: 'Vouchers list with number, date, type, narration and amount' },
+    {
+        image: voucherEntryImage,
+        title: 'Voucher Entry',
+        alt: 'Cash payment voucher with matching debit and credit totals',
+    },
+    {
+        image: journalVoucherImage,
+        title: 'Journal Voucher',
+        alt: 'Journal voucher created from a sales invoice, with VAT on its own line',
+    },
+    { image: journalBookImage, title: 'Journal Book', alt: 'Journal Book listing each debit and credit entry by date' },
+    { image: trialBalanceImage, title: 'Trial Balance', alt: 'Trial balance with equal debit and credit totals' },
+];
+---
+
+<section id="vouchers" class="section">
+    <div class="shell">
+        <h2 class="section-title max-w-3xl">Every taka starts with a voucher.</h2>
+        <p class="section-lead">
+            Sales, purchases, payments, stock and assets all meet in one place. Do the work once, and its voucher
+            carries it into your accounts.
+        </p>
+        <div class="reveal mt-10 md:mt-14">
+            <VoucherFlow />
+        </div>
+        <div class="mt-14 grid items-center gap-10 md:mt-20 lg:grid-cols-12 lg:gap-12">
+            <div class="lg:col-span-4">
+                <h3 class="text-2xl font-semibold tracking-tight">Or write one yourself</h3>
+                <p class="mt-3 leading-relaxed text-foreground/75">
+                    Rent, salaries, petty cash and adjustments fit into five voucher types.
+                </p>
+                <ul class="mt-4 flex flex-wrap gap-2">
+                    {types.map((type) => (
+                        <li class="flex items-center gap-2 rounded-lg border py-1.5 pr-3 pl-1.5 text-sm font-medium">
+                            <span class="rounded-md bg-green-100 px-1.5 py-0.5 text-xs font-semibold text-green-800">
+                                {type.code}
+                            </span>
+                            {type.name}
+                        </li>
+                    ))}
+                </ul>
+                <ul class="mt-8 space-y-3">
+                    {points.map((point) => (
+                        <li class="flex gap-3">
+                            <Check className="mt-0.5 size-5 shrink-0 text-primary" />
+                            {point}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div class="reveal min-w-0 lg:col-span-8">
+                <ScreenPicker screens={screens} group="vouchers" sizes="800px" />
+            </div>
+        </div>
+    </div>
+</section>

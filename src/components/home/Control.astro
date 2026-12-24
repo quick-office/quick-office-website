@@ -1,0 +1,39 @@
+---
+import { BadgeCheck, History, ShieldCheck, UsersRound } from 'lucide-react';
+
+import permissionsImage from '@/assets/screens/09-permissions.png';
+
+import Screenshot from './Screenshot.astro';
+
+const points = [
+    { icon: ShieldCheck, title: 'Permissions per member', text: 'Decide who can view, create, update or delete.' },
+    { icon: BadgeCheck, title: 'Payment approval', text: 'Received payments wait for a second look.' },
+    { icon: History, title: 'Activity logs', text: 'See who changed what, and when.' },
+    { icon: UsersRound, title: 'Clear roles', text: 'Owner, admin and member, each with their own reach.' },
+];
+---
+
+<section id="access-control" class="section bg-accent">
+    <div class="shell grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-6">
+            <h2 class="section-title">The right access for the right people.</h2>
+            <p class="section-lead">Share the work without handing over the keys to everything.</p>
+            <ul class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+                {points.map(({ icon: Icon, ...point }) => (
+                    <li>
+                        <Icon className="size-6 text-primary" />
+                        <h3 class="mt-3 text-lg font-semibold">{point.title}</h3>
+                        <p class="mt-1 leading-relaxed text-foreground/75">{point.text}</p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+        <div class="reveal min-w-0 lg:col-span-6">
+            <Screenshot
+                image={permissionsImage}
+                alt="Permissions page where a sales member can use Sales & Invoicing and some reports only"
+                sizes="600px"
+            />
+        </div>
+    </div>
+</section>
