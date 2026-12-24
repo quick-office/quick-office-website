@@ -13,16 +13,14 @@ import { MobileMenu } from './MobileMenu';
             <img src={logo} alt="" width="143" height="36" class="h-8 w-auto sm:h-9" />
         </a>
         <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
-            {
-                headerLinks.map((link) => (
-                    <a
-                        href={link.href}
-                        class="px-3 py-2 text-[0.9375rem] font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-primary hover:underline"
-                    >
-                        {link.label}
-                    </a>
-                ))
-            }
+            {headerLinks.map((link) => (
+                <a
+                    href={link.href}
+                    class="px-3 py-2 text-[0.9375rem] font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-primary hover:underline"
+                >
+                    {link.label}
+                </a>
+            ))}
         </nav>
         <div class="ml-auto flex items-center gap-1 sm:gap-2">
             <a

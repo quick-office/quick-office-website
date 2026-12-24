@@ -11,35 +11,30 @@ import Screenshot from './Screenshot.astro';
 
 <section class="relative isolate overflow-hidden">
     <div class="ledger-grid absolute inset-0 -z-10"></div>
-    <div
-        class="absolute top-40 left-1/2 -z-10 h-[32rem] w-[70rem] max-w-full -translate-x-1/2 rounded-full bg-primary/12 blur-[100px]"
-    >
-    </div>
+    <div class="absolute top-40 left-1/2 -z-10 h-[32rem] w-[70rem] max-w-full -translate-x-1/2 rounded-full bg-primary/12 blur-[100px]"></div>
     <div class="shell pt-14 pb-16 text-center md:pt-20 md:pb-24">
-        <h1
-            class="mx-auto max-w-4xl text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[4rem]"
-        >
+        <h1 class="mx-auto max-w-4xl text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[4rem]">
             <span class="md:block">Take control of your sales,</span>{' '}
             <span class="md:block">stock and money in one place.</span>
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-foreground/75 md:text-xl">
-            Quick Office is financial management software for growing businesses. Accounting, invoicing, purchasing, inventory and
-            assets work together, so you always know where your money stands.
+            Quick Office is financial management software for growing businesses. Accounting, invoicing, purchasing,
+            inventory and assets work together, so you always know where your money stands.
         </p>
         <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href={site.registerUrl} class={buttonLink({ size: 'xl' })}>Start free trial</a>
-            {
-                featuredVideo ? (
-                    <a href="#watch-demo" class={buttonLink({ variant: 'outline', size: 'xl' })}>
-                        <Play className="fill-current" />
-                        Watch demo
-                    </a>
-                ) : (
-                    <a href="#features" class={buttonLink({ variant: 'outline', size: 'xl' })}>
-                        See the features
-                    </a>
-                )
-            }
+            <a href={site.registerUrl} class={buttonLink({ size: 'xl' })}>
+                Start free trial
+            </a>
+            {featuredVideo ? (
+                <a href="#watch-demo" class={buttonLink({ variant: 'outline', size: 'xl' })}>
+                    <Play className="fill-current" />
+                    Watch demo
+                </a>
+            ) : (
+                <a href="#features" class={buttonLink({ variant: 'outline', size: 'xl' })}>
+                    See the features
+                </a>
+            )}
         </div>
         <p class="mt-5 text-sm text-foreground/75">30 days free. All features. No automatic charges.</p>
 

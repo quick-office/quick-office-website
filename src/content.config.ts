@@ -1,6 +1,6 @@
-import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { defineCollection } from 'astro:content';
 
 /** One file per date, named like 2026-12-22.md. The name is the date shown on the page. */
 const changelog = defineCollection({

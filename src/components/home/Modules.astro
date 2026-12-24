@@ -36,66 +36,70 @@ const stores = [
             Six modules share the same customers, products and accounts, so nobody types the same thing twice.
         </p>
         <div class="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-6">
-            {
-                modules.map(({ icon: Icon, ...module }) => (
-                    <article class:list={['reveal flex gap-8 rounded-2xl border p-6 md:p-7', spans[module.id]]}>
-                        <div class="flex-1">
-                            <span class:list={['grid size-11 place-items-center rounded-xl', module.tile]}>
-                                <Icon className="size-5.5" />
-                            </span>
-                            <h3 class="mt-5 text-xl font-semibold">{module.name}</h3>
-                            <p class="mt-2 leading-relaxed text-foreground/75">{module.summary}</p>
-                            <ul class="mt-5 space-y-2.5">
-                                {module.features.map((feature) => (
-                                    <li class="flex gap-2.5 text-[0.9375rem]">
-                                        <Check className="mt-0.5 size-4.5 shrink-0 text-primary" />
-                                        {feature}
-                                    </li>
+            {modules.map(({ icon: Icon, ...module }) => (
+                <article class:list={['reveal flex gap-8 rounded-2xl border p-6 md:p-7', spans[module.id]]}>
+                    <div class="flex-1">
+                        <span class:list={['grid size-11 place-items-center rounded-xl', module.tile]}>
+                            <Icon className="size-5.5" />
+                        </span>
+                        <h3 class="mt-5 text-xl font-semibold">{module.name}</h3>
+                        <p class="mt-2 leading-relaxed text-foreground/75">{module.summary}</p>
+                        <ul class="mt-5 space-y-2.5">
+                            {module.features.map((feature) => (
+                                <li class="flex gap-2.5 text-[0.9375rem]">
+                                    <Check className="mt-0.5 size-4.5 shrink-0 text-primary" />
+                                    {feature}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    {module.id === 'accounts' && (
+                        <div
+                            aria-hidden="true"
+                            class="hidden flex-1 self-center rounded-xl border bg-green-50/50 p-4 text-[0.8125rem] tabular-nums lg:block"
+                        >
+                            <p class="flex items-baseline justify-between font-semibold">
+                                Trial Balance
+                                <span class="text-xs font-normal text-foreground/75">Sample rows</span>
+                            </p>
+                            <div class="mt-3 grid grid-cols-[1fr_auto_auto] gap-x-4 gap-y-2.5">
+                                <span class="text-foreground/75">Account</span>
+                                <span class="text-right text-foreground/75">Debit</span>
+                                <span class="text-right text-foreground/75">Credit</span>
+                                {trialBalance.map(([name, debit, credit]) => (
+                                    <>
+                                        <span>{name}</span>
+                                        <span class="text-right">{debit}</span>
+                                        <span class="text-right">{credit}</span>
+                                    </>
                                 ))}
-                            </ul>
+                            </div>
                         </div>
-                        {module.id === 'accounts' && (
-                            <div aria-hidden="true" class="hidden flex-1 self-center rounded-xl border bg-green-50/50 p-4 text-[0.8125rem] tabular-nums lg:block">
-                                <p class="flex items-baseline justify-between font-semibold">
-                                    Trial Balance
-                                    <span class="text-xs font-normal text-foreground/75">Sample rows</span>
-                                </p>
-                                <div class="mt-3 grid grid-cols-[1fr_auto_auto] gap-x-4 gap-y-2.5">
-                                    <span class="text-foreground/75">Account</span>
-                                    <span class="text-right text-foreground/75">Debit</span>
-                                    <span class="text-right text-foreground/75">Credit</span>
-                                    {trialBalance.map(([name, debit, credit]) => (
-                                        <>
-                                            <span>{name}</span>
-                                            <span class="text-right">{debit}</span>
-                                            <span class="text-right">{credit}</span>
-                                        </>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                        {module.id === 'inventory' && (
-                            <div aria-hidden="true" class="hidden flex-1 self-center rounded-xl border bg-yellow-50/60 p-4 text-[0.8125rem] tabular-nums lg:block">
-                                <p class="flex items-baseline justify-between font-semibold">
-                                    Stock by Store
-                                    <span class="text-xs font-normal text-foreground/75">Sample units</span>
-                                </p>
-                                {stores.map((store) => (
-                                    <div class="mt-3">
-                                        <p class="flex justify-between">
-                                            <span>{store.name}</span>
-                                            <span class="font-medium">{store.units}</span>
-                                        </p>
-                                        <div class="mt-1.5 h-2 rounded-full bg-yellow-100">
-                                            <div class="h-full rounded-full bg-yellow-500" style={{ width: store.width }} />
-                                        </div>
+                    )}
+                    {module.id === 'inventory' && (
+                        <div
+                            aria-hidden="true"
+                            class="hidden flex-1 self-center rounded-xl border bg-yellow-50/60 p-4 text-[0.8125rem] tabular-nums lg:block"
+                        >
+                            <p class="flex items-baseline justify-between font-semibold">
+                                Stock by Store
+                                <span class="text-xs font-normal text-foreground/75">Sample units</span>
+                            </p>
+                            {stores.map((store) => (
+                                <div class="mt-3">
+                                    <p class="flex justify-between">
+                                        <span>{store.name}</span>
+                                        <span class="font-medium">{store.units}</span>
+                                    </p>
+                                    <div class="mt-1.5 h-2 rounded-full bg-yellow-100">
+                                        <div class="h-full rounded-full bg-yellow-500" style={{ width: store.width }} />
                                     </div>
-                                ))}
-                            </div>
-                        )}
-                    </article>
-                ))
-            }
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </article>
+            ))}
         </div>
     </div>
 </section>

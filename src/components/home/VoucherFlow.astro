@@ -25,18 +25,18 @@ const books = ['Journal Book', 'Account Book', 'Trial Balance', 'Profit & Loss',
     <div class="rounded-2xl border bg-white p-6">
         <h3 class="text-lg font-semibold">Your daily work</h3>
         <ul class="mt-4 divide-y">
-            {
-                actions.map((action) => (
-                    <li class="flex items-center justify-between gap-3 py-2.5">
-                        <span>{action.text}</span>
-                        <span class="flex shrink-0 gap-1">
-                            {action.codes.map((code) => (
-                                <span class="rounded-md bg-green-100 px-1.5 py-0.5 text-xs font-semibold text-green-800">{code}</span>
-                            ))}
-                        </span>
-                    </li>
-                ))
-            }
+            {actions.map((action) => (
+                <li class="flex items-center justify-between gap-3 py-2.5">
+                    <span>{action.text}</span>
+                    <span class="flex shrink-0 gap-1">
+                        {action.codes.map((code) => (
+                            <span class="rounded-md bg-green-100 px-1.5 py-0.5 text-xs font-semibold text-green-800">
+                                {code}
+                            </span>
+                        ))}
+                    </span>
+                </li>
+            ))}
         </ul>
     </div>
     <div aria-hidden="true" class="grid place-items-center text-primary">
@@ -51,25 +51,33 @@ const books = ['Journal Book', 'Account Book', 'Trial Balance', 'Profit & Loss',
                 <caption class="sr-only">Sample journal voucher for a sales invoice with VAT</caption>
                 <thead>
                     <tr class="border-b">
-                        <th scope="col" class="py-2.5 pl-3 text-left font-medium text-foreground/75">Account</th>
-                        <th scope="col" class="px-2 py-2.5 text-right font-medium text-foreground/75">Debit</th>
-                        <th scope="col" class="py-2.5 pr-3 text-right font-medium text-foreground/75">Credit</th>
+                        <th scope="col" class="py-2.5 pl-3 text-left font-medium text-foreground/75">
+                            Account
+                        </th>
+                        <th scope="col" class="px-2 py-2.5 text-right font-medium text-foreground/75">
+                            Debit
+                        </th>
+                        <th scope="col" class="py-2.5 pr-3 text-right font-medium text-foreground/75">
+                            Credit
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
-                    {
-                        lines.map((line) => (
-                            <tr class="border-b">
-                                <th scope="row" class="py-2.5 pl-3 text-left font-normal">{line.account}</th>
-                                <td class="px-2 py-2.5 text-right">{line.debit}</td>
-                                <td class="py-2.5 pr-3 text-right">{line.credit}</td>
-                            </tr>
-                        ))
-                    }
+                    {lines.map((line) => (
+                        <tr class="border-b">
+                            <th scope="row" class="py-2.5 pl-3 text-left font-normal">
+                                {line.account}
+                            </th>
+                            <td class="px-2 py-2.5 text-right">{line.debit}</td>
+                            <td class="py-2.5 pr-3 text-right">{line.credit}</td>
+                        </tr>
+                    ))}
                 </tbody>
                 <tfoot>
                     <tr class="font-semibold">
-                        <th scope="row" class="py-2.5 pl-3 text-left font-semibold">Total</th>
+                        <th scope="row" class="py-2.5 pl-3 text-left font-semibold">
+                            Total
+                        </th>
                         <td class="px-2 py-2.5 text-right">165,255.00</td>
                         <td class="py-2.5 pr-3 text-right">165,255.00</td>
                     </tr>
@@ -84,7 +92,9 @@ const books = ['Journal Book', 'Account Book', 'Trial Balance', 'Profit & Loss',
     <div class="rounded-2xl border bg-white p-6">
         <h3 class="text-lg font-semibold">Your books</h3>
         <ul class="mt-4 divide-y">
-            {books.map((book) => <li class="py-2.5">{book}</li>)}
+            {books.map((book) => (
+                <li class="py-2.5">{book}</li>
+            ))}
         </ul>
     </div>
 </div>

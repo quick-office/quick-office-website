@@ -5,8 +5,17 @@ import Layout from '@/components/layouts/Layout.astro';
 import ContactDetails from '@/components/legal/ContactDetails.astro';
 ---
 
-<Layout title="Contact us | Quick Office" description="How to reach Quick Office about your account, payments, data or support.">
-    <div class="contents print:hidden"><Header /></div>
-    <main id="main" tabindex="-1" class="outline-none"><ContactDetails /></main>
-    <div class="contents print:hidden"><Footer /></div>
+<Layout
+    title="Contact us | Quick Office"
+    description="How to reach Quick Office about your account, payments, data or support."
+>
+    <div class="contents print:hidden">
+        <Header />
+    </div>
+    <main id="main" tabindex="-1" class="outline-none">
+        <ContactDetails />
+    </main>
+    <div class="contents print:hidden">
+        <Footer />
+    </div>
 </Layout>

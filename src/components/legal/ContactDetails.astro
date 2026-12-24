@@ -28,22 +28,23 @@ const shownDetails = details.filter(isShown);
     <p class="section-lead">Ask about your account, a payment, your data or anything else about Quick Office.</p>
 
     <ul class="mt-10 grid gap-5 md:grid-cols-3 print:mt-6 print:grid-cols-3">
-        {
-            shownWays.map((way) => (
-                <li class="rounded-2xl border p-6">
-                    <h2 class="font-semibold">{way.label}</h2>
-                    {way.value ? (
-                        <a href={way.href} class="mt-2 inline-block text-lg break-all text-primary underline-offset-4 hover:underline">
-                            {way.value}
-                        </a>
-                    ) : (
-                        <p class="mt-2">
-                            <mark class="rounded bg-amber-200 px-1">To add</mark>
-                        </p>
-                    )}
-                </li>
-            ))
-        }
+        {shownWays.map((way) => (
+            <li class="rounded-2xl border p-6">
+                <h2 class="font-semibold">{way.label}</h2>
+                {way.value ? (
+                    <a
+                        href={way.href}
+                        class="mt-2 inline-block text-lg break-all text-primary underline-offset-4 hover:underline"
+                    >
+                        {way.value}
+                    </a>
+                ) : (
+                    <p class="mt-2">
+                        <mark class="rounded bg-amber-200 px-1">To add</mark>
+                    </p>
+                )}
+            </li>
+        ))}
     </ul>
 
     <div class="mt-12 grid gap-12 lg:grid-cols-2 print:mt-8 print:gap-8">
@@ -56,22 +57,20 @@ const shownDetails = details.filter(isShown);
                 <li>Never send us your password or card number.</li>
             </ul>
         </section>
-        {
-            shownDetails.length > 0 && (
-                <section>
-                    <h2 class="text-2xl font-semibold tracking-tight">Business details</h2>
-                    <dl class="mt-4 divide-y border-y">
-                        {shownDetails.map((detail) => (
-                            <div class="flex justify-between gap-6 py-3">
-                                <dt class="text-foreground/75">{detail.label}</dt>
-                                <dd class="text-right font-medium">
-                                    {detail.value || <mark class="rounded bg-amber-200 px-1">To add</mark>}
-                                </dd>
-                            </div>
-                        ))}
-                    </dl>
-                </section>
-            )
-        }
+        {shownDetails.length > 0 && (
+            <section>
+                <h2 class="text-2xl font-semibold tracking-tight">Business details</h2>
+                <dl class="mt-4 divide-y border-y">
+                    {shownDetails.map((detail) => (
+                        <div class="flex justify-between gap-6 py-3">
+                            <dt class="text-foreground/75">{detail.label}</dt>
+                            <dd class="text-right font-medium">
+                                {detail.value || <mark class="rounded bg-amber-200 px-1">To add</mark>}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+        )}
     </div>
 </div>

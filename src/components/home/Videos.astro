@@ -10,7 +10,9 @@ import { VideoGallery } from './VideoGallery';
 const galleryVideos: TGalleryVideo[] = await Promise.all(
     visibleVideos.map(async ({ cover, ...video }) => ({
         ...video,
-        coverUrl: cover && (await getImage({ src: cover, width: video.featured ? 1920 : 800, format: 'webp', quality: 85 })).src,
+        coverUrl:
+            cover &&
+            (await getImage({ src: cover, width: video.featured ? 1920 : 800, format: 'webp', quality: 85 })).src,
     })),
 );
 ---

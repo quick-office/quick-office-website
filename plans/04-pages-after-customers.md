@@ -5,39 +5,39 @@ Pages worth adding later. Each one has a reason to start, so we don't build page
 ## 1. Website pages
 
 - [ ] **Customer stories: `/customers`**
-  - Start when: 3 customers agree in writing to be named.
-  - What they did before, what changed, and a real quote. Never invented quotes, logos or numbers.
+    - Start when: 3 customers agree in writing to be named.
+    - What they did before, what changed, and a real quote. Never invented quotes, logos or numbers.
 - [ ] **Full help centre: `/help/...`**
-  - Start when: the same questions keep coming in.
-  - One short article per question, grouped by module, with search. The Getting started page becomes its first article.
+    - Start when: the same questions keep coming in.
+    - One short article per question, grouped by module, with search. The Getting started page becomes its first article.
 - [ ] **A page per module: `/features/...`**
-  - Start when: we want more visitors from Google.
-  - Accounts, sales, purchasing, inventory, assets and reports, each with real screens and its own questions.
+    - Start when: we want more visitors from Google.
+    - Accounts, sales, purchasing, inventory, assets and reports, each with real screens and its own questions.
 - [ ] **A page per business type: `/for/...`**
-  - Start when: we know which kinds of business buy most.
-  - Trading, services, retail and growing teams, built from the tabs already on the home page.
+    - Start when: we know which kinds of business buy most.
+    - Trading, services, retail and growing teams, built from the tabs already on the home page.
 - [ ] **Blog: `/blog`**
-  - Start when: someone can write twice a month.
-  - Practical topics such as VAT invoices, stock counts and closing a month. A tax professional should check tax articles.
+    - Start when: someone can write twice a month.
+    - Practical topics such as VAT invoices, stock counts and closing a month. A tax professional should check tax articles.
 - [ ] **For accountants: `/partners`**
-  - Start when: accountants begin bringing their clients.
-  - Needs a decision on what partners get.
+    - Start when: accountants begin bringing their clients.
+    - Needs a decision on what partners get.
 - [ ] **System status: `/status`**
-  - Start when: customers ask if the service is down.
-  - Must run separately from the app, or it goes down with it.
+    - Start when: customers ask if the service is down.
+    - Must run separately from the app, or it goes down with it.
 - [ ] **Data processing agreement**
-  - Start when: a larger company asks for one. The lawyer writes it.
+    - Start when: a larger company asks for one. The lawyer writes it.
 
 ## 2. Application pages
 
 - [ ] **Support requests**, with a matching page in the admin panel
-  - Start when: email and WhatsApp get hard to follow.
+    - Start when: email and WhatsApp get hard to follow.
 - [ ] **What's new**
-  - Start when: updates are regular. A small notice that links to the website changelog.
+    - Start when: updates are regular. A small notice that links to the website changelog.
 - [ ] **Feature requests**
-  - Start when: there are enough customers to vote. Email is enough before that.
+    - Start when: there are enough customers to vote. Email is enough before that.
 - [ ] **Refunds in the admin panel**
-  - Start when: handling refunds by hand takes too long or causes mistakes.
+    - Start when: handling refunds by hand takes too long or causes mistakes.
 
 ## 3. Suggested order
 

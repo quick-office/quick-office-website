@@ -25,16 +25,24 @@ const { Content: BanglaText, headings: banglaHeadings } = await render(bangla);
             document.title = banglaTitle;
         }
     </script>
-    <div class="contents print:hidden" lang="en"><Header /></div>
+    <div class="contents print:hidden" lang="en">
+        <Header />
+    </div>
     <main id="main" tabindex="-1" class="outline-none">
         <div class="bn:hidden" lang="en">
             <PolicyTabs lang="en" />
-            <PolicyArticle lang="en" {...english.data} headings={englishHeadings}><EnglishText /></PolicyArticle>
+            <PolicyArticle lang="en" {...english.data} headings={englishHeadings}>
+                <EnglishText />
+            </PolicyArticle>
         </div>
         <div class="hidden bn:block" lang="bn">
             <PolicyTabs lang="bn" />
-            <PolicyArticle lang="bn" {...bangla.data} headings={banglaHeadings}><BanglaText /></PolicyArticle>
+            <PolicyArticle lang="bn" {...bangla.data} headings={banglaHeadings}>
+                <BanglaText />
+            </PolicyArticle>
         </div>
     </main>
-    <div class="contents print:hidden" lang="en"><Footer /></div>
+    <div class="contents print:hidden" lang="en">
+        <Footer />
+    </div>
 </Layout>

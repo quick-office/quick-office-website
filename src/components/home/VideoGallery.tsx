@@ -154,7 +154,9 @@ export const VideoGallery = ({ videos }: { videos: TGalleryVideo[] }) => {
                                 className="group block w-full cursor-pointer rounded-2xl text-left outline-none focus-visible:ring-4 focus-visible:ring-ring"
                             >
                                 <Cover video={video} />
-                                {video.coverUrl && <span className="mt-3 block text-lg font-semibold">{video.title}</span>}
+                                {video.coverUrl && (
+                                    <span className="mt-3 block text-lg font-semibold">{video.title}</span>
+                                )}
                                 <span className="mt-1 block text-foreground/75">{video.description}</span>
                             </button>
                         </li>

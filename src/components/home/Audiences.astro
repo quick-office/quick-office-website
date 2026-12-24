@@ -25,19 +25,17 @@ const tabs = audiences.map(({ id, label }) => ({ id, label }));
         </div>
 
         <div class="mt-8 border-t lg:hidden">
-            {
-                audiences.map((audience, index) => (
-                    <details name="audience" open={index === 0} class="group border-b">
-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-                            {audience.label}
-                            <ChevronDown className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
-                        </summary>
-                        <div class="pb-8">
-                            <AudiencePanel audience={audience} group={`${audience.id}-list`} />
-                        </div>
-                    </details>
-                ))
-            }
+            {audiences.map((audience, index) => (
+                <details name="audience" open={index === 0} class="group border-b">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                        {audience.label}
+                        <ChevronDown className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div class="pb-8">
+                        <AudiencePanel audience={audience} group={`${audience.id}-list`} />
+                    </div>
+                </details>
+            ))}
         </div>
     </div>
 </section>

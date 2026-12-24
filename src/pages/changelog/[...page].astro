@@ -44,26 +44,27 @@ const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : '';
             <div class="mt-10 lg:mt-16 lg:grid lg:grid-cols-[13rem_minmax(0,46rem)] lg:gap-16">
                 <ChangelogDates page={page} />
                 <div class="min-w-0">
-                    {
-                        releases.map((release) => (
-                            <article id={release.date} class="scroll-mt-10 border-t py-10 first:border-t-0 md:py-14 lg:scroll-mt-0 lg:first:pt-0">
-                                <p class="font-semibold text-primary">
-                                    <time datetime={release.date}>{formatDate(release.date)}</time>
-                                </p>
-                                <h2 class="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{release.title}</h2>
-                                <p class="mt-3 text-lg leading-relaxed text-foreground/75">{release.summary}</p>
-                                {release.screen && (
-                                    <div class="mt-8">
-                                        <Screenshot {...release.screen} sizes="736px" cropped />
-                                    </div>
-                                )}
-                                <div
-                                    set:html={release.html}
-                                    class="[&_h3]:mt-8 [&_h3]:font-semibold [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:leading-relaxed [&_ul]:text-foreground/80 [&_ul]:marker:text-primary"
-                                />
-                            </article>
-                        ))
-                    }
+                    {releases.map((release) => (
+                        <article
+                            id={release.date}
+                            class="scroll-mt-10 border-t py-10 first:border-t-0 md:py-14 lg:scroll-mt-0 lg:first:pt-0"
+                        >
+                            <p class="font-semibold text-primary">
+                                <time datetime={release.date}>{formatDate(release.date)}</time>
+                            </p>
+                            <h2 class="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{release.title}</h2>
+                            <p class="mt-3 text-lg leading-relaxed text-foreground/75">{release.summary}</p>
+                            {release.screen && (
+                                <div class="mt-8">
+                                    <Screenshot {...release.screen} sizes="736px" cropped />
+                                </div>
+                            )}
+                            <div
+                                set:html={release.html}
+                                class="[&_h3]:mt-8 [&_h3]:font-semibold [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:leading-relaxed [&_ul]:text-foreground/80 [&_ul]:marker:text-primary"
+                            />
+                        </article>
+                    ))}
                     <ChangelogPages page={page} />
                 </div>
             </div>

@@ -13,14 +13,8 @@ import journalVoucherImage from '@/assets/screens/14-journal-voucher.png';
 
 export type TVideoSource = { type: 'youtube'; id: string } | { type: 'file'; src: string };
 
-export type TVideoCategory = 
-    | 'Vouchers'
-    | 'Getting started'
-    | 'Sales'
-    | 'Purchasing'
-    | 'Inventory'
-    | 'Assets'
-    | 'Reports';
+export type TVideoCategory =
+    'Vouchers' | 'Getting started' | 'Sales' | 'Purchasing' | 'Inventory' | 'Assets' | 'Reports';
 
 export type TVideo = {
     id: string;

@@ -20,7 +20,13 @@ export const plans: TPlan[] = [
         description: 'For growing companies with several departments.',
         recommended: true,
     },
-    { id: 'enterprise', name: 'Enterprise', price: 9999, userLimit: null, description: 'For larger teams with no user limit.' },
+    {
+        id: 'enterprise',
+        name: 'Enterprise',
+        price: 9999,
+        userLimit: null,
+        description: 'For larger teams with no user limit.',
+    },
 ];
 
 export const includedInEveryPlan = [

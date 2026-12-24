@@ -5,28 +5,32 @@ Add the pages Quick Office needs before the first customers sign up. The legal p
 ## 1. Website pages
 
 ### Page not found: `/404`
+
 - The site has none, so a wrong link shows a bare error.
 - Short message, with links to Home, Getting started and Contact.
 
 ### Getting started: `/help`
+
 - One page that takes a new company from sign-up to its first report:
-  1. Add company details, logo and letterhead.
-  2. Add accounts and cost centers.
-  3. Add customers, suppliers and products.
-  4. Create an invoice and receive a payment.
-  5. Record a supplier bill and pay it.
-  6. Receive stock into a store.
-  7. Add members and set permissions.
-  8. Read the Trial Balance and Profit & Loss.
+    1. Add company details, logo and letterhead.
+    2. Add accounts and cost centers.
+    3. Add customers, suppliers and products.
+    4. Create an invoice and receive a payment.
+    5. Record a supplier bill and pay it.
+    6. Receive stock into a store.
+    7. Add members and set permissions.
+    8. Read the Trial Balance and Profit & Loss.
 - Real screenshots, using the ones we have first. Each step can link to its video when the video exists.
 - The same section list beside the text as the legal pages.
 
 ### Security: `/security`
+
 - Only what the app really does: each company's records kept separate, permissions per member, payment approval, activity logs, protected passwords, daily database backups kept for 7 days.
 - How to report a security problem.
 - No certificates, "bank-level" claims or uptime promises.
 
 ### About: `/about`
+
 - Who is behind Quick Office, why it was made and where the team is.
 - Needs your real story, names and address. It stays out of the site until you send them.
 
@@ -48,11 +52,13 @@ These are changes in the application project, on its own branch.
 ## 4. Build phases
 
 ### Phase 1: Quick fixes
+
 - [ ] Page not found
 - [ ] Terms and Privacy links on the app's sign-up page
 - [ ] A wrong address and the sign-up links both lead somewhere useful.
 
 ### Phase 2: Website pages
+
 - [ ] Getting started
 - [ ] Security
 - [ ] About, once the details are here
@@ -60,6 +66,7 @@ These are changes in the application project, on its own branch.
 - [ ] Every page works from 360px to 1440px, by keyboard, and has no broken links.
 
 ### Phase 3: Application
+
 - [ ] Help and contact links in the profile menu
 - [ ] First steps checklist
 - [ ] Close account request

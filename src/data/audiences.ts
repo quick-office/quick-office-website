@@ -32,9 +32,21 @@ export const audiences: TAudience[] = [
         answer: 'See which customers owe you, how much, and how many days each amount is overdue.',
         modules: ['Inventory', 'Sales & Invoicing', 'Customer Due report'],
         screens: [
-            { image: customerDueImage, title: 'Customer Due', alt: 'Customer Due report showing what each customer owes by days overdue' },
-            { image: deliveryChallanImage, title: 'Delivery Challan', alt: 'Delivery challan with the customer, delivered items and quantities' },
-            { image: stockLedgerImage, title: 'Stock Ledger', alt: 'Stock Ledger listing each stock movement with its running balance' },
+            {
+                image: customerDueImage,
+                title: 'Customer Due',
+                alt: 'Customer Due report showing what each customer owes by days overdue',
+            },
+            {
+                image: deliveryChallanImage,
+                title: 'Delivery Challan',
+                alt: 'Delivery challan with the customer, delivered items and quantities',
+            },
+            {
+                image: stockLedgerImage,
+                title: 'Stock Ledger',
+                alt: 'Stock Ledger listing each stock movement with its running balance',
+            },
         ],
     },
     {
@@ -44,9 +56,21 @@ export const audiences: TAudience[] = [
         answer: 'Create invoices with VAT on your own letterhead and record each payment against them.',
         modules: ['Sales & Invoicing', 'Cost centers', 'Profit & Loss'],
         screens: [
-            { image: invoicesImage, title: 'Invoices', alt: 'Invoices list with totals, VAT, due dates and payment status' },
-            { image: invoiceImage, title: 'Invoice Details', alt: 'Invoice on the company letterhead with customer and invoice details' },
-            { image: profitLossImage, title: 'Profit & Loss', alt: 'Profit and loss statement showing revenue, expenses and net profit' },
+            {
+                image: invoicesImage,
+                title: 'Invoices',
+                alt: 'Invoices list with totals, VAT, due dates and payment status',
+            },
+            {
+                image: invoiceImage,
+                title: 'Invoice Details',
+                alt: 'Invoice on the company letterhead with customer and invoice details',
+            },
+            {
+                image: profitLossImage,
+                title: 'Profit & Loss',
+                alt: 'Profit and loss statement showing revenue, expenses and net profit',
+            },
         ],
     },
     {
@@ -56,8 +80,16 @@ export const audiences: TAudience[] = [
         answer: 'Move stock between stores and keep a balance for each product in each place.',
         modules: ['Stores', 'Product transfers', 'Stock Ledger'],
         screens: [
-            { image: productTransfersImage, title: 'Product Transfers', alt: 'Product transfers list showing goods moved from the warehouse to the main store' },
-            { image: inventorySummaryImage, title: 'Inventory Summary', alt: 'Inventory summary showing stock value, low stock and units in each store' },
+            {
+                image: productTransfersImage,
+                title: 'Product Transfers',
+                alt: 'Product transfers list showing goods moved from the warehouse to the main store',
+            },
+            {
+                image: inventorySummaryImage,
+                title: 'Inventory Summary',
+                alt: 'Inventory summary showing stock value, low stock and units in each store',
+            },
         ],
     },
     {
@@ -67,9 +99,21 @@ export const audiences: TAudience[] = [
         answer: 'Give each person access to their own work, and see who holds each laptop, vehicle or chair.',
         modules: ['Permissions', 'Assets', 'Procurement & Payment'],
         screens: [
-            { image: assetAllocationsImage, title: 'Asset Allocations', alt: 'Asset allocations list showing which person or department holds each asset' },
-            { image: permissionsImage, title: 'Permissions', alt: 'Permissions page showing which modules a team member can use' },
-            { image: supplierPaymentsImage, title: 'Supplier Payments', alt: 'Supplier payments list with dates, suppliers and amounts paid' },
+            {
+                image: assetAllocationsImage,
+                title: 'Asset Allocations',
+                alt: 'Asset allocations list showing which person or department holds each asset',
+            },
+            {
+                image: permissionsImage,
+                title: 'Permissions',
+                alt: 'Permissions page showing which modules a team member can use',
+            },
+            {
+                image: supplierPaymentsImage,
+                title: 'Supplier Payments',
+                alt: 'Supplier payments list with dates, suppliers and amounts paid',
+            },
         ],
     },
 ];
